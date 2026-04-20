@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Учебник HACCP · «Хом ве-Лов» · Дни 1–7</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .day-break { page-break-after: always; break-after: page; }
+  @media print {
+    .print-btn, .toc-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()" style="position:fixed;top:16px;right:16px;z-index:100;padding:10px 20px;background:#dc2626;color:white;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px;">🖨 Распечатать учебник</button>
+
+<header class="page-header">
+  <h1>Учебник HACCP</h1>
+  <p class="subtitle">Дни 1–7 · Мясной завод «Хом ве-Лов» / «Ахузат а-Басарим»</p>
+</header>
+
+<div class="container">
+  <section class="hero toc-print">
+    <h2>📖 Содержание</h2>
+    <ol>
+      <li>День 1. Завод и 7 принципов HACCP</li>
+      <li>День 2. Продукт и блок-схема</li>
+      <li>День 3. Анализ рисков</li>
+      <li>День 4. CCP и пределы</li>
+      <li>День 5. PRP: гигиена и санитария</li>
+      <li>День 6. Документы и журналы</li>
+      <li>День 7. Экзамен и разбор</li>
+    </ol>
+    <p class="small muted">Нажми «🖨 Распечатать учебник» в правом верхнем углу или Ctrl+P. Каждый день — с новой страницы.</p>
+  </section>
+  <div class="day-break"></div>
+
+<!-- ============================== ДЕНЬ 1 ============================== -->
+
+<header class="page-header">
+  <h1>День 1 · Завод и 7 принципов HACCP</h1>
+  <p class="subtitle">Сначала смотрим на реальный завод, потом называем вещи своими именами</p>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <h2>Начинаем с физики, а не с теории</h2>
+    <p>HACCP — это не бумажки. Это способ думать: «Где в моём здании и в моём процессе продукт может стать опасным? Как я об этом узнаю вовремя?» Поэтому первый день — про твой реальный завод.</p>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Глава 1. Что такое HACCP — объясняю как 10-летнему</h2>
+
+    <h3>Само слово HACCP</h3>
+    <p>Это 5 английских букв. Каждая что-то значит:</p>
+    <table>
+      <tr><th>Буква</th><th>По-английски</th><th>По-русски</th></tr>
+      <tr><td><strong>H</strong></td><td>Hazard</td><td>Опасность (что может отравить)</td></tr>
+      <tr><td><strong>A</strong></td><td>Analysis</td><td>Анализ (разбор: где опасно)</td></tr>
+      <tr><td><strong>C</strong></td><td>Critical</td><td>Критический (самый важный)</td></tr>
+      <tr><td><strong>C</strong></td><td>Control</td><td>Контроль (проверка)</td></tr>
+      <tr><td><strong>P</strong></td><td>Points</td><td>Точки (места в процессе)</td></tr>
+    </table>
+    <p><strong>Складываем:</strong> «Анализ опасностей и критические контрольные точки». Короче — <em>«где на моём заводе могут отравить людей, и как мне это вовремя заметить».</em></p>
+
+    <div class="card card-info mt-2">
+      <p class="mb-0"><strong>Как объяснить ребёнку:</strong> Мама готовит курицу для гостей. Перед тем как позвать всех за стол, она сама проходит мысленно: «Где курица может быть опасной? Если плохо проварю — бактерии. Если оставлю на столе долго — тоже бактерии. Если порежу грязным ножом — снова бактерии». HACCP — это то же самое, только для завода.</p>
+    </div>
+
+    <h3 style="margin-top:28px">Три главных слова в HACCP</h3>
+
+    <div class="principles">
+      <div class="principle">
+        <span class="principle-num" style="background:var(--meat-700)">CCP</span>
+        <h4>🔥 Очень-очень важное место</h4>
+        <p class="small muted"><strong>C</strong>ritical = Критическое · <strong>C</strong>ontrol = Контрольное · <strong>P</strong>oint = Место</p>
+        <p><strong>Самое опасное место.</strong> Если промахнулся — никак не исправить, опасность уйдёт с готовым продуктом.</p>
+        <p class="small"><em>Мама: «Курица должна быть горячая внутри. Если сырая — выбрасывай, не спасти».</em></p>
+      </div>
+      <div class="principle">
+        <span class="principle-num" style="background:var(--warm-500)">CP</span>
+        <h4>⚠️ Важное, но можно поправить</h4>
+        <p class="small muted"><strong>C</strong>ontrol = Контрольное · <strong>P</strong>oint = Место</p>
+        <p><strong>Следим, но не катастрофа.</strong> Если ошибся — ещё можно исправить: вернуть, переделать, доработать.</p>
+        <p class="small"><em>Мама: «Мало сахара в торте? Полей сиропом — исправили».</em></p>
+      </div>
+      <div class="principle">
+        <span class="principle-num" style="background:var(--info)">PRP</span>
+        <h4>🧼 Чистота и порядок (всегда!)</h4>
+        <p class="small muted"><strong>P</strong>re = Пред- · <strong>R</strong>equisite = Требуемое · <strong>P</strong>rogram = Программа</p>
+        <p><strong>Обязательные правила до любой работы.</strong> Чистые руки, чистый стол, нет мух, проверены термометры.</p>
+        <p class="small"><em>Мама: «Сначала моем руки, потом готовим. Без этого — даже не подходи к плите».</em></p>
+      </div>
+    </div>
+
+    <div class="card card-info" style="margin-top:16px">
+      <h3 style="margin-top:0">🎯 Три в одной картинке</h3>
+      <table>
+        <tr><th>Что это</th><th>По-простому</th><th>Если промахнулся</th></tr>
+        <tr><td><strong>CCP</strong> — Замок на сейфе</td><td>«Самое главное»</td><td>Люди отравились — катастрофа</td></tr>
+        <tr><td><strong>CP</strong> — Дверной звонок</td><td>«Важное, но поправимо»</td><td>Исправим на следующем шаге</td></tr>
+        <tr><td><strong>PRP</strong> — Чистые руки</td><td>«Всегда моем руки»</td><td>Завод просто не работает</td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin-top:28px">Где они на ТВОЁМ заводе</h3>
+    <div class="principles">
+      <div class="principle" style="border-color:var(--meat-700)">
+        <span class="principle-num" style="background:var(--meat-700)">CCP × 2</span>
+        <h4>Обе в комнате 5</h4>
+        <ul class="small">
+          <li><strong>CCP1</strong> — печь греет до <strong>74°C в центре</strong> батона → убивает сальмонеллу, листерию, E.coli</li>
+          <li><strong>CCP2</strong> — сушилка сушит до <strong>Aw ≤ 0,85</strong> → блокирует рост бактерий</li>
+        </ul>
+      </div>
+      <div class="principle" style="border-color:var(--warm-500)">
+        <span class="principle-num" style="background:var(--warm-500)">CP</span>
+        <h4>Точки контроля</h4>
+        <ul class="small">
+          <li><strong>CP1 в комнате 9</strong> — весы нитрита: 120–200 ppm</li>
+          <li><strong>CP в 14+1</strong> — приёмка: температура грузовика, ветпечать</li>
+          <li><strong>CP в 2</strong> — разморозка до +4°C</li>
+        </ul>
+      </div>
+      <div class="principle" style="border-color:var(--info)">
+        <span class="principle-num" style="background:var(--info)">PRP × 14</span>
+        <h4>Базовые программы</h4>
+        <ul class="small">
+          <li>🧼 Гигиена рук и одежды (инстр. №5)</li>
+          <li>🧹 Уборка цеха (инстр. №3)</li>
+          <li>🐭 Ловушки для вредителей (инстр. №4)</li>
+          <li>📏 Калибровка приборов (инстр. №9)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Глава 2. Семь принципов HACCP</h2>
+    <p>Это <strong>порядок действий</strong> при построении системы, сверху вниз.</p>
+
+    <div class="principles">
+      <div class="principle"><span class="principle-num">1</span><h4>Анализ опасностей</h4>
+        <p>Пройти по всем шагам: что может пойти не так — бактерии, химия, осколки, аллергены.</p></div>
+      <div class="principle"><span class="principle-num">2</span><h4>Найти CCP</h4>
+        <p>Из всех опасностей — где последний шанс остановить? Там ставим CCP.</p></div>
+      <div class="principle"><span class="principle-num">3</span><h4>Критические пределы</h4>
+        <p>Конкретные числа: 74°C, Aw ≤ 0.85, 200 ppm. Без цифр CCP — бутафория.</p></div>
+      <div class="principle"><span class="principle-num">4</span><h4>Мониторинг</h4>
+        <p>Кто, как часто, каким прибором? Каждая партия или каждый час?</p></div>
+      <div class="principle"><span class="principle-num">5</span><h4>Корректирующие действия</h4>
+        <p>Что делаем, если предел нарушен. Изолировать? Перегреть? Уничтожить?</p></div>
+      <div class="principle"><span class="principle-num">6</span><h4>Верификация</h4>
+        <p>Раз в день/месяц/год проверяем, что система работает. Калибровка, лаборатория.</p></div>
+      <div class="principle"><span class="principle-num">7</span><h4>Документация</h4>
+        <p>Нет записи — не было действия. 12 мес. обычных, 18 мес. для корректировок.</p></div>
+    </div>
+
+    <div class="repeat-box">
+      <div class="repeat-box-title">🔄 Повторение</div>
+      <p>Принцип 3 — цифры. Запомни три: <strong>74°C в центре продукта · Aw ≤ 0.85 · 200 ppm нитрита</strong>. Они будут возвращаться весь курс.</p>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Глава 3. Твой завод сверху</h2>
+    <p>Ниже — план от 11.12.2025. Это <strong>общий план на два завода</strong>: мясной (правая половина + центр) и молочный (левая половина). Между ними <strong>глухая стена</strong>, пройти изнутри нельзя.</p>
+
+    <div class="map-wrap">
+      <img src="meat-plan-full.png" alt="Полный план завода" class="map-img">
+    </div>
+
+    <div class="card card-info" style="margin-top:16px">
+      <h3>Главный принцип планировки — круговой поток</h3>
+      <p>Требование Минздрава: сырьё входит с <strong>одной стороны</strong>, товар выходит с <strong>другой</strong>. По дороге продукт <strong>никогда</strong> не возвращается туда, где был.</p>
+      <p>На твоём заводе:</p>
+      <ul>
+        <li>Сырьё въезжает <strong>снизу справа</strong> (כניסת חומר גלם) → холодильник сырья 1+43</li>
+        <li>Товар выезжает <strong>через дверь между 16 (офис) и 9 (специи)</strong> — с другой стороны здания</li>
+      </ul>
+      <p class="small muted">Нарушение этого правила — причина половины вспышек листерии в мире.</p>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Глава 4. Две зоны — «до печки» и «после печки»</h2>
+    <p>Самое важное деление на мясном — до термообработки и после. Это разные миры с разной биологией.</p>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:12px">
+      <div class="card card-warn mt-0">
+        <h3 style="margin-top:0">🔴 Грязная зона (до печки)</h3>
+        <p>Сырое мясо. Патогены живы — это нормально.</p>
+        <ul>
+          <li><strong>1 + 43</strong> — холодильник сырья, −18°C</li>
+          <li><strong>2</strong> — разморозка, +4°C</li>
+          <li><strong>3</strong> — обвалка говядины, 23°C</li>
+          <li><strong>4</strong> — холодная обработка (фарш, оболочка)</li>
+          <li><strong>9</strong> — склад специй + весы нитрита (CP1)</li>
+          <li><strong>42</strong> — холодильник в процессе (до печки), 0…+4°C</li>
+          <li><strong>5</strong> — печки + сушка <em>(граница)</em></li>
+        </ul>
+      </div>
+      <div class="card card-ok mt-0">
+        <h3 style="margin-top:0">🟢 Чистая зона (после печки)</h3>
+        <p>Патогены убиты нагревом. Задача — <strong>не занести их снова</strong>.</p>
+        <ul>
+          <li><strong>6</strong> — холодильник в процессе (после печки), 0…+4°C</li>
+          <li><strong>7</strong> — упаковка мясной продукции</li>
+          <li><strong>15</strong> — нарезка + вакуум, 23°C</li>
+          <li><strong>40</strong> — холодильник готовой продукции</li>
+          <li><strong>10</strong> — склад картонов и вакуумных пакетов</li>
+          <li><strong>11, 12</strong> — мойка и сушка оборудования чистой зоны</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-danger mt-2">
+      <h3 style="margin-top:0">⚠️ Главное правило: обратного хода нет</h3>
+      <p>Человек, инструмент или тележка из грязной зоны не могут вернуться в чистую без:</p>
+      <ol>
+        <li>Переодевания в чистую одежду</li>
+        <li>Прохождения санитарного шлюза (<span class="heb">מבואה סניטרית</span>)</li>
+        <li>Дезинфекции рук и обуви</li>
+      </ol>
+      <p>Это самая частая причина заражения листерией — обратный ход без переодевания.</p>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Глава 5. Два параллельных потока сотрудников</h2>
+    <p>На твоём заводе — <strong>два санитарных шлюза</strong>, для двух разных групп рабочих. Они <strong>не встречаются</strong> в течение смены.</p>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:12px">
+      <div class="card card-warn mt-0">
+        <h3 style="margin-top:0">👷 Группа А — Производство</h3>
+        <p class="mono" style="margin:8px 0">Улица → <strong>41</strong> (раздевалка) → <strong>14</strong> (шлюз) → работа</p>
+        <ul>
+          <li>Одеваются в 41</li>
+          <li>Проходят санитарный шлюз 14: раковина, фартуки, перчатки, шапочки</li>
+          <li>Работают в 1, 2, 3, 4, 9, 42, 5 (грязная зона + печка)</li>
+        </ul>
+      </div>
+      <div class="card card-ok mt-0">
+        <h3 style="margin-top:0">🧑‍🍳 Группа Б — Упаковка</h3>
+        <p class="mono" style="margin:8px 0">Улица → <strong>41</strong> (раздевалка) → <strong>13</strong> (шлюз) → работа</p>
+        <ul>
+          <li>Одеваются в 41</li>
+          <li>Проходят другой шлюз — 13</li>
+          <li>Работают в 6, 7, 15, 40 (чистая зона)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-info mt-2">
+      <p class="mb-0"><strong>Почему так?</strong> Если упаковщик случайно потрогает сырое мясо в комнате 4, а потом вернётся на упаковку — занесёт листерию на уже пастеризованный продукт. Два физически разделённых потока — единственная надёжная защита от этого.</p>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Глава 6. Полный поток сырья — по кругу</h2>
+    <p>Один проход, без возвратов:</p>
+    <ol class="flow-list">
+      <li><strong>Въезд сырья</strong> снизу-справа (כניסת חומר גלם) → <strong>14</strong> (шлюз грязной)</li>
+      <li><strong>1 + 43</strong> — холодильник −18°C</li>
+      <li><strong>2</strong> — разморозка до +4°C</li>
+      <li><strong>3</strong> — обвалка говядины</li>
+      <li><strong>4</strong> — фарш + наполнение в оболочку <span class="badge badge-cp">CP</span></li>
+      <li><strong>9</strong> — весы нитрита (120–200 ppm) <span class="badge badge-cp">CP1</span> → отправляется в 4</li>
+      <li><strong>42</strong> — холодильник до печки, ждём термообработки</li>
+      <li><strong>5</strong> — печь: варка + копчение → 74°C в центре <span class="badge badge-ccp">CCP1</span></li>
+      <li><strong>5</strong> — инфракрасная сушка: Aw ≤ 0.85 <span class="badge badge-ccp">CCP2</span></li>
+      <li><strong>6</strong> — холодильник после печки, остывание</li>
+      <li><strong>7</strong> — первичная упаковка</li>
+      <li><strong>15</strong> — нарезка + вакуум</li>
+      <li><strong>40</strong> — холодильник готовой продукции</li>
+      <li><strong>Выход товара</strong> через дверь между 16 и 9</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>🎓 Что ты узнал сегодня</h2>
+    <ul>
+      <li>HACCP — система поиска опасностей и постановки контроля</li>
+      <li>CCP — нельзя потерять, CP — важно не потерять, PRP — фундамент</li>
+      <li>7 принципов — это <em>порядок</em> построения, а не 7 правил</li>
+      <li>Завод общий на два производства, разделён стеной</li>
+      <li>Круговой поток: сырьё снизу-справа → выход товара между 16 и 9</li>
+      <li>Две зоны (грязная/чистая), два шлюза (14/13), два потока сотрудников</li>
+    </ul>
+
+    <h3>Цифры дня</h3>
+    <table>
+      <tr><th>Параметр</th><th>Значение</th><th>Где</th></tr>
+      <tr><td>Пастеризация</td><td><strong>≥ 74°C</strong> в центре</td><td>CCP1 — печь в 5</td></tr>
+      <tr><td>Активность воды</td><td><strong>≤ 0.85</strong></td><td>CCP2 — ИК-сушка в 5</td></tr>
+      <tr><td>Нитрит</td><td><strong>120–200 ppm</strong></td><td>CP1 — весы в 9</td></tr>
+      <tr><td>Разморозка</td><td>≤ +4°C</td><td>Комната 2</td></tr>
+      <tr><td>Обвалка воздух</td><td>23°C</td><td>Комната 3</td></tr>
+      <tr><td>Хранилище сырья</td><td>−18°C</td><td>1 + 43</td></tr>
+      <tr><td>Записи</td><td>12 / 18 мес</td><td>Обычные / корректировки</td></tr>
+    </table>
+  </section>
+
+</div>
+
+<div class="day-break"></div>
+
+<!-- ============================== ДЕНЬ 2 ============================== -->
+
+<header class="page-header">
+  <h1>День 2 · Продукт и блок-схема производства</h1>
+  <p class="subtitle">Что мы делаем, из чего, и по каким шагам — от сырья до вакуум-пакета</p>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <h2>Прежде чем искать опасности — опиши, что ты вообще производишь</h2>
+    <p>HACCP-принцип 1 начинается с описания продукта. Без точного описания любой анализ рисков — гадание. Сегодня: что мы делаем, как, и в каком порядке.</p>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Глава 1. Спецификация продукта</h2>
+    <p>Из документа «Мавов HACCP» 23.1.26:</p>
+
+    <table>
+      <tr><th>Параметр</th><th>Значение</th></tr>
+      <tr><td>Категория</td><td>Колбасные изделия и вяленое мясо, термообработанные</td></tr>
+      <tr><td>Сырьё</td><td>Говядина (бык) + специи + пищевые добавки (фосфаты, нитриты, антиоксиданты)</td></tr>
+      <tr><td>Обработка</td><td>Измельчение/рубка → массажер → оболочка → полная термообработка в печи</td></tr>
+      <tr><td>Упаковка</td><td>Вакуум shrink, непроницаемый для кислорода и воздуха</td></tr>
+      <tr><td>Способ употребления</td><td>Готово к употреблению (ready-to-eat)</td></tr>
+      <tr><td>Температура хранения/перевозки</td><td><strong>+4°C</strong></td></tr>
+      <tr><td>Срок годности</td><td>3–6 месяцев</td></tr>
+      <tr><td>Каналы сбыта</td><td>HoReCa (отели, рестораны, банкетные залы), розница, сети</td></tr>
+      <tr><td>Аллергены</td><td>Соя, кунжут, яйца, горчица, сельдерей — по спецификации сырья</td></tr>
+    </table>
+
+    <div class="card card-info" style="margin-top:16px">
+      <h3 style="margin-top:0">Почему это важно записывать?</h3>
+      <p>Каждый пункт — это <strong>допущение</strong>, на котором держится вся система безопасности. Поменял упаковку с вакуума на обычную — выросли риски Clostridium Botulinum. Поменял температуру хранения на 8°C — сократил срок годности. Поменял сырьё на курицу — другие патогены.</p>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Глава 2. Поточная диаграмма производства</h2>
+    <p>Это и есть «блок-схема процесса», с которой начинается HACCP. Каждая стрелка — шаг. Каждая <span class="badge badge-ccp">CCP</span> — место, где мы не имеем права промахнуться. Каждая <span class="badge badge-cp">CP</span> — важная, но не критическая.</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-icon">1</div>
+        <div>
+          <div class="flow-title">Приёмка сырья <span class="badge badge-cp">CP</span></div>
+          <div class="flow-meta">Комната 1 — холодильник сырья. Ветеринарная справка, температура в фуре, срок годности.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-icon">2</div>
+        <div>
+          <div class="flow-title">Разморозка <span class="badge badge-cp">CP</span></div>
+          <div class="flow-meta">Комната 2 — холодильник разморозки. 0–4°C воздух, мясо на сетке (кровь сливается), запись в журнал.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-icon">3</div>
+        <div>
+          <div class="flow-title">Обвалка</div>
+          <div class="flow-meta">Комната 3. Ножи — красный цвет (только для говядины). Мясо ≤8°C, воздух ≤20°C.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-icon">4</div>
+        <div>
+          <div class="flow-title">Рубка / фарш (по желанию)</div>
+          <div class="flow-meta">Комната 4. Для другой текстуры — мелкая нарезка перед массажером.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step cp">
+        <div class="flow-icon">CP1</div>
+        <div>
+          <div class="flow-title">Взвешивание специй и добавок <span class="badge badge-cp">CP1</span></div>
+          <div class="flow-meta">Нитрит ≤ 200 ppm, фосфат ≤ 0.5%, Alora Red ≤ 25 ppm, эритробат ≤ 150 ppm. Форма №3.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-icon">5</div>
+        <div>
+          <div class="flow-title">Массажер (тумблер)</div>
+          <div class="flow-meta">Мясо + маринад + специи проникают в структуру. Физическое перемешивание.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-icon">6</div>
+        <div>
+          <div class="flow-title">Выдержка в холодильнике ≥ 12 часов</div>
+          <div class="flow-meta">Впитывание вкусов и нитрита. Холодильник 0–4°C.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-icon">7</div>
+        <div>
+          <div class="flow-title">Набивка в синтетическую оболочку</div>
+          <div class="flow-meta">Роботизированная набивка в шрувль (sleeve).</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step ccp">
+        <div class="flow-icon">🔥</div>
+        <div>
+          <div class="flow-title">Термообработка в печи <span class="badge badge-ccp">CCP1</span></div>
+          <div class="flow-meta">≥ 74°C в центре продукта. Непрерывный лог с датчика. Форма №6. ЭТО ТОЧКА НЕВОЗВРАТА.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step ccp">
+        <div class="flow-icon">💨</div>
+        <div>
+          <div class="flow-title">Сушка (для вяленого) <span class="badge badge-ccp">CCP2</span></div>
+          <div class="flow-meta">Потеря ~65% воды. Aw ≤ 0.85 — уровень, при котором бактерии не растут. FSIS Jerky Compliance 2014.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-icon">8</div>
+        <div>
+          <div class="flow-title">Условное копчение / ароматизация</div>
+          <div class="flow-meta">Для вкуса и текстуры — не для консервации. После основной термообработки.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-icon">🧊</div>
+        <div>
+          <div class="flow-title">Промежуточный холодильник (מקרר בתהליך)</div>
+          <div class="flow-meta">Охлаждение перед нарезкой. Уже чистая зона.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-icon">15</div>
+        <div>
+          <div class="flow-title">Нарезка + вакуум-упаковка</div>
+          <div class="flow-meta">Комната 15. Shrink-вакуум, непроницаемый для O₂. 23°C — работаем быстро.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-icon">36</div>
+        <div>
+          <div class="flow-title">Холодильник готовой продукции</div>
+          <div class="flow-meta">Комната 36. +4°C. Хранение + отгрузка. Срок годности 3–6 месяцев.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-icon">🚛</div>
+        <div>
+          <div class="flow-title">Отгрузка в рефрижераторе</div>
+          <div class="flow-meta">Температура перевозки +4°C. Ветеринарная справка.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Глава 3. Что происходит на каждом шаге — подробно</h2>
+
+    <h3>🥩 Приёмка сырья (комната 1)</h3>
+    <ul>
+      <li>Кто принимает: <strong>складчик</strong>. Заместители — менеджер производства и менеджер завода.</li>
+      <li>Только по письменному заказу + накладной от утверждённого поставщика.</li>
+      <li><strong>Говядина</strong>: подпись ветеринара + печать муниципального ветеринара + кашрут.</li>
+      <li>Проверка: температура (≤5°C охлаждённое, −12…−18°C замороженное), срок годности (+3 месяца запас), целостность упаковки.</li>
+      <li>Если жара или помятая упаковка — <strong>не принимать</strong>.</li>
+    </ul>
+
+    <h3>❄️ Разморозка (комната 2)</h3>
+    <ul>
+      <li>Температура камеры: 0–10°C (в норме — <strong>0–4°C</strong>).</li>
+      <li>Мясо на сетке / поддоне с отводом — кровь не контактирует с мясом.</li>
+      <li>Картон снимается в коридоре ДО входа в комнату разморозки.</li>
+      <li>Журнал: дата, вид, поставщик, количество, партия, время начала, время конца, температура на выходе (до 4°C), кто положил/забрал.</li>
+      <li><strong>Срок годности после разморозки</strong>: до 36 часов от достижения 0–4°C.</li>
+      <li>Если выходные и разморозка за 72 ч — камера 7°C, мясо 3°C.</li>
+    </ul>
+
+    <h3>🔪 Обвалка (комната 3)</h3>
+    <ul>
+      <li>Работа волнами: партия → мойка ножей Septocul 4000 → следующая партия.</li>
+      <li>Мясо ≤8°C, воздух в цехе ≤20°C.</li>
+      <li>Каждое перемещение между цехами = смена фартука + дезинфекция рук.</li>
+      <li>Цветовая маркировка инструмента: <span style="color:#b91c1c; font-weight:700">красный — говядина</span>. Нельзя смешивать.</li>
+    </ul>
+
+    <h3>⚖️ Взвешивание специй и нитрита (CP1)</h3>
+    <p>Здесь живёт одна из главных юридических опасностей: <strong>превышение нитрита</strong>.</p>
+    <ul>
+      <li>Лимиты в готовом продукте: <strong>нитрит 200 ppm, фосфат 0.5%, Alora Red 25 ppm, эритробат 150 ppm</strong>.</li>
+      <li>Каждая партия — форма №3.</li>
+      <li>Если ошиблись — корректируем взвешивание ДО смешивания с мясом. Если смешано — лабораторный анализ перед отгрузкой.</li>
+    </ul>
+
+    <h3>🔥 Печь (CCP1) — самая важная точка</h3>
+    <ul>
+      <li><strong>Критический предел:</strong> ≥ 74°C в центре продукта.</li>
+      <li>Мониторинг: доцкер-датчик внутри самого толстого продукта. Непрерывный лог температуры.</li>
+      <li>Каждая партия.</li>
+      <li>Запись: форма №6.</li>
+      <li>Если недогрелось:
+        <ul>
+          <li>Пока продукт &lt;72°C — можно догреть.</li>
+          <li>Если &gt;40 мин при &lt;65°C — <strong>уничтожить</strong>.</li>
+          <li>Любое другое отклонение — менеджер качества решает: лабораторный анализ / RECALL / уничтожение.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>💨 Сушка (CCP2) — только для вяленого</h3>
+    <ul>
+      <li><strong>Критический предел:</strong> Aw ≤ 0.85.</li>
+      <li>Продукт теряет ~65% воды.</li>
+      <li>Стандарт: FSIS Compliance Guideline for Meat and Poultry Jerky, 2014.</li>
+      <li>Измерение Aw — прибором в лаборатории, не визуально.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>🎓 Итог дня 2</h2>
+    <ul>
+      <li>Продукт: термообработанные колбасы и вяленое мясо из говядины, вакуум, хранение при +4°C, срок 3–6 месяцев</li>
+      <li>15 шагов от приёмки до отгрузки, две критических точки (печь и сушка), одна точка контроля (взвешивание)</li>
+      <li>После печки — «чистая зона». Нарушение однонаправленности потока = источник заражения</li>
+      <li>Нитрит 200 ppm — регуляторный лимит, превышение = проблема с Минздравом</li>
+      <li>74°C в центре + Aw ≤ 0.85 — две цифры, которые надо помнить как отче наш</li>
+    </ul>
+
+    <div class="repeat-box">
+      <div class="repeat-box-title">🔄 Быстрое повторение из дня 1</div>
+      <p>Что такое CCP, CP и PRP?</p>
+      <ul>
+        <li><strong>CCP</strong> — критическая точка, последний шанс. Примеры: печь, сушка.</li>
+        <li><strong>CP</strong> — точка контроля. Примеры: приёмка, разморозка, взвешивание добавок.</li>
+        <li><strong>PRP</strong> — базовая гигиена. День 5 будем разбирать.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<div class="day-break"></div>
+
+<!-- ============================== ДЕНЬ 3 ============================== -->
+
+<header class="page-header">
+  <h1>День 3 · Анализ рисков</h1>
+  <p class="subtitle">Что может сделать продукт опасным — и где именно это случается</p>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <h2>Четыре семейства опасностей</h2>
+    <p>Когда HACCP-команда садится «анализировать риски», она смотрит на каждый шаг процесса через четыре категории: <strong>биологические, химические, физические, аллергены</strong>. Сегодня разбираем каждую — с именами, цифрами, примерами из твоего цеха.</p>
+  </section>
+
+  <section class="card card-accent">
+    <h2>1. 🦠 Биологические опасности — главный враг</h2>
+    <p>Это бактерии, вирусы, паразиты. На мясном производстве — почти всегда <strong>бактерии</strong>, причём вполне конкретный список.</p>
+
+    <table>
+      <tr><th>Патоген</th><th>Где встречается</th><th>Что делает</th><th>Порог опасности</th></tr>
+      <tr>
+        <td><strong>Salmonella</strong></td>
+        <td>Сырое мясо, ЖКТ животных</td>
+        <td>Острая диарея, рвота, 18–72 ч</td>
+        <td>Убивается при 65–70°C</td>
+      </tr>
+      <tr>
+        <td><strong>Listeria monocytogenes</strong></td>
+        <td>Чистая зона (после печки!), холодильники</td>
+        <td>Менингит, сепсис у беременных и стариков — смертность до 30%</td>
+        <td>Убивается 74°C, но <strong>растёт при +4°C!</strong></td>
+      </tr>
+      <tr>
+        <td><strong>E.coli 0157:H7</strong></td>
+        <td>Сырое мясо, особенно фарш</td>
+        <td>Геморрагический колит, почечная недостаточность</td>
+        <td>Убивается 70°C</td>
+      </tr>
+      <tr>
+        <td><strong>Staphylococcus aureus</strong></td>
+        <td>Руки, нос персонала</td>
+        <td>Токсин термоустойчив — 74°C не убивает токсин!</td>
+        <td>Профилактика: гигиена рук, маски</td>
+      </tr>
+      <tr>
+        <td><strong>Campylobacter jejuni</strong></td>
+        <td>Сырое мясо, птица</td>
+        <td>Диарея, у детей — сильно</td>
+        <td>Убивается 70°C</td>
+      </tr>
+      <tr>
+        <td><strong>Yersinia enterocolitica</strong></td>
+        <td>Свинина, молоко</td>
+        <td>Боль в животе, имитирует аппендицит</td>
+        <td>Убивается 70°C, но растёт при +4°C</td>
+      </tr>
+      <tr>
+        <td><strong>Clostridium perfringens</strong></td>
+        <td>Вакуумные пакеты (анаэроб!)</td>
+        <td>Диарея после 8–12 ч</td>
+        <td>Растёт при 15–50°C в вакууме</td>
+      </tr>
+      <tr>
+        <td><strong>Clostridium botulinum</strong></td>
+        <td>Вакуум без нитрита (!)</td>
+        <td>Ботулизм — паралич, смерть</td>
+        <td>Предотвращает <strong>нитрит 120–200 ppm</strong></td>
+      </tr>
+    </table>
+
+    <div class="card card-danger" style="margin-top:16px">
+      <h3 style="margin-top:0">Почему Листерия — самая страшная лично для твоего завода</h3>
+      <ul>
+        <li>Живёт и размножается <strong>при +4°C</strong> (в твоём холодильнике готовой продукции!)</li>
+        <li>Попадает через «перекрёстное загрязнение» — после печки, при нарезке или упаковке</li>
+        <li>Срок годности 3–6 месяцев = время для размножения до опасной дозы</li>
+        <li>Убивает до 30% беременных, стариков, иммунно-ослабленных</li>
+        <li>Это причина крупных отзывов — в США Boar's Head в 2024 отозвал 7 млн фунтов колбасы</li>
+      </ul>
+      <p><strong>Вывод:</strong> вся система чистой зоны (комнаты 11, 15, 36, санитарные шлюзы) построена именно против листерии.</p>
+    </div>
+
+    <div class="card card-info" style="margin-top:12px">
+      <h3 style="margin-top:0">Почему нитрит — не только «для цвета»</h3>
+      <p>Нитрит (до 200 ppm) — это <strong>единственная серьёзная защита</strong> от Clostridium botulinum в вакуумной упаковке. Без нитрита вакуум + влажное мясо + комнатная температура где-то на полке = смертельно опасно. Поэтому нитрит — не пищевая добавка для красного цвета, а микробиологический барьер.</p>
+      <p>В то же время: слишком много нитрита → нитрозамины → канцерогены. Отсюда <strong>жёсткий верхний лимит 200 ppm</strong>.</p>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>2. 🧪 Химические опасности</h2>
+    <p>Это всё, что «не живое», но может отравить.</p>
+
+    <table>
+      <tr><th>Источник</th><th>Что может попасть</th><th>Как ловим</th></tr>
+      <tr>
+        <td>Мясо от поставщика</td>
+        <td>Антибиотики, гормоны, пестициды, нитраты из корма</td>
+        <td>Ветеринарная справка + аккредитованный поставщик</td>
+      </tr>
+      <tr>
+        <td>Пищевые добавки (CP1)</td>
+        <td>Передоз нитрита / фосфата / красителя</td>
+        <td>Весы + форма №3 при каждой партии</td>
+      </tr>
+      <tr>
+        <td>Моющие средства</td>
+        <td>Остатки после мойки (Septocul 4000, NL-20F, MR-5)</td>
+        <td>Финишное ополаскивание водой + только пищевые химикаты</td>
+      </tr>
+      <tr>
+        <td>Оборудование</td>
+        <td>Смазка, масла — особенно из печи</td>
+        <td>Пищевые смазки только (NSF H1)</td>
+      </tr>
+      <tr>
+        <td>Тара / упаковка</td>
+        <td>Миграция пластификаторов из плёнки</td>
+        <td>Сертификат «food contact» на упаковку</td>
+      </tr>
+    </table>
+
+    <h3>Утверждённый список моющих на твоём заводе</h3>
+    <ul>
+      <li><strong>P7</strong> — жидкость для мытья посуды и рук</li>
+      <li><strong>NL-20F</strong> — пенообразующее</li>
+      <li><strong>Avnin 10</strong> — удаление накипи</li>
+      <li><strong>MR-5</strong> — обезжиривание (для печи)</li>
+      <li><strong>Septocul 4000</strong> — санитайзер для ножей и поверхностей</li>
+      <li><strong>Trizol 3</strong> — для ванн дезинфекции обуви</li>
+      <li>Все одобрены Минздравом Израиля (אישור לשימוש במזון)</li>
+    </ul>
+  </section>
+
+  <section class="card card-accent">
+    <h2>3. 🔩 Физические опасности</h2>
+    <p>Твёрдые предметы, которые не должны оказаться в продукте.</p>
+    <ul>
+      <li><strong>Осколки стекла</strong> — из ламп, термометров, бутылок. Поэтому стеклянных предметов в цеху быть не должно.</li>
+      <li><strong>Металл</strong> — куски от ножей, сит, оборудования. Защита: металлодетектор на выходе (если используется) + ежедневная проверка инструмента («шбер-контроль»).</li>
+      <li><strong>Кости</strong> — плохо обваленные. Защита: визуальный контроль обвальщика + обучение.</li>
+      <li><strong>Пластик</strong> — от упаковки, щёток, печаток.</li>
+      <li><strong>Куски оборудования</strong> — кусочки сварных швов, пружины, винты.</li>
+      <li><strong>Бытовые предметы</strong> — пуговицы, украшения, ручки (по инструкции №5 — запрещены в цеху).</li>
+    </ul>
+
+    <div class="card card-info" style="margin-top:12px">
+      <h3 style="margin-top:0">Почему у вас нет внешних карманов на одежде</h3>
+      <p>Инструкция 5 (היגיינה אישית) прямо запрещает: «חלוקים יהיו ללא כיסים חיצוניים». Внешний карман = потенциальный источник постороннего предмета (ручка, мобильный, монетка). Нет кармана — нет проблемы.</p>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>4. 🌾 Аллергены</h2>
+    <p>Для человека с аллергией аллерген = смертельная опасность, даже если «для всех остальных» это просто специя.</p>
+
+    <h3>Аллергены в твоём сырье (по спецификации)</h3>
+    <ul>
+      <li><strong>Соя</strong> — может быть в соусах, маринадах</li>
+      <li><strong>Кунжут (שומשום)</strong> — в некоторых специях</li>
+      <li><strong>Яйца</strong> — в части соусов</li>
+      <li><strong>Горчица</strong> — в маринадах</li>
+      <li><strong>Сельдерей</strong> — в специях</li>
+    </ul>
+
+    <h3>Почему это критично</h3>
+    <ul>
+      <li>«Может содержать» на этикетке — не маркетинг, а юридическое требование</li>
+      <li>Перекрёстное загрязнение: в один день делаем с соей, на следующий — без, а остатки на оборудовании попадают в продукт «без сои»</li>
+      <li>Защита: <strong>мойка оборудования между партиями с разным составом</strong> + список утверждённых аллергенов</li>
+    </ul>
+
+    <div class="card card-warn" style="margin-top:12px">
+      <p class="mb-0"><strong>Правило:</strong> если делаешь продукт «без аллергена», нужно либо отдельное оборудование, либо валидированная процедура мойки, которая доказательно удаляет аллерген.</p>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>5. 📊 Как оценивать риск: матрица вероятность × тяжесть</h2>
+    <p>Не все опасности одинаково важны. HACCP использует простую матрицу 3×3:</p>
+
+    <table>
+      <tr>
+        <th></th>
+        <th>Тяжесть НИЗКАЯ<br><span class="small">(расстройство пищеварения на день)</span></th>
+        <th>Тяжесть СРЕДНЯЯ<br><span class="small">(госпитализация)</span></th>
+        <th>Тяжесть ВЫСОКАЯ<br><span class="small">(смерть / инвалидность)</span></th>
+      </tr>
+      <tr>
+        <td><strong>Вероятность НИЗКАЯ</strong></td>
+        <td style="background:var(--success-100)">Низкий</td>
+        <td style="background:var(--success-100)">Низкий</td>
+        <td style="background:var(--warm-100)">Средний</td>
+      </tr>
+      <tr>
+        <td><strong>Вероятность СРЕДНЯЯ</strong></td>
+        <td style="background:var(--success-100)">Низкий</td>
+        <td style="background:var(--warm-100)">Средний</td>
+        <td style="background:var(--danger-100)">Высокий</td>
+      </tr>
+      <tr>
+        <td><strong>Вероятность ВЫСОКАЯ</strong></td>
+        <td style="background:var(--warm-100)">Средний</td>
+        <td style="background:var(--danger-100)">Высокий</td>
+        <td style="background:var(--danger-100)">Высокий</td>
+      </tr>
+    </table>
+
+    <p>Всё, что попало в красную/оранжевую зону → рассматриваем как кандидата в CCP через «дерево решений Codex Alimentarius».</p>
+
+    <h3>Дерево решений (упрощённо)</h3>
+    <ol>
+      <li>Есть ли опасность на этом шаге? → Если нет, переходим к следующему.</li>
+      <li>Есть ли способ предотвратить / устранить? → Если нет, не CCP (но PRP обязан быть в порядке).</li>
+      <li>Может ли опасность вырасти до опасного уровня? → Если нет, не CCP.</li>
+      <li>Следующий шаг устранит её? → Если да — не CCP (она — CCP).</li>
+      <li>Это последний барьер? → Да → <strong>CCP</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>🎓 Итог дня 3</h2>
+    <ul>
+      <li>Четыре семейства опасностей: биологические, химические, физические, аллергены</li>
+      <li>Листерия — главный враг в чистой зоне. Растёт при +4°C, убивает беременных</li>
+      <li>Нитрит — микробиологический барьер против ботулизма, но с жёстким потолком 200 ppm</li>
+      <li>Моющие средства — тоже химия, нужны только пищевые (6 утверждённых на заводе)</li>
+      <li>Физические: стекло запрещено, одежда без карманов, контроль оборудования</li>
+      <li>Аллергены: 5 штук в твоём сырье — соя, кунжут, яйца, горчица, сельдерей</li>
+      <li>Матрица «вероятность × тяжесть» — путь от риска к CCP</li>
+    </ul>
+
+    <div class="repeat-box">
+      <div class="repeat-box-title">🔄 Повторение</div>
+      <ul>
+        <li>74°C в центре продукта — CCP1 — убивает биологические опасности</li>
+        <li>200 ppm нитрит — CP1 — защищает от Clostridium botulinum</li>
+        <li>Aw ≤ 0.85 — CCP2 — останавливает рост всего подряд</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<div class="day-break"></div>
+
+<!-- ============================== ДЕНЬ 4 ============================== -->
+
+<header class="page-header">
+  <h1>День 4 · Критические точки и пределы</h1>
+  <p class="subtitle">Каждая цифра — с обоснованием. Каждое отклонение — с планом</p>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <h2>Сегодня — день цифр</h2>
+    <p>74°C, 0.85, 200 ppm, 40 минут, 65°C — это не красивые числа. Это границы, за которыми продукт становится опасным. Разбираем каждый CCP твоего завода: откуда взялась цифра, как измеряем, что делаем при отклонении.</p>
+  </section>
+
+  <section class="card card-accent">
+    <h2>CCP1 · Термообработка в печи (בישול ועישון חם)</h2>
+
+    <table>
+      <tr><th>Параметр</th><th>Значение</th></tr>
+      <tr><td>Опасность</td><td>Биологическая — Salmonella, Listeria, Staph. aureus в сыром мясе</td></tr>
+      <tr><td><strong>Критический предел</strong></td><td><strong>≥ 74°C в центре продукта</strong></td></tr>
+      <tr><td>Метод мониторинга</td><td>Доцкер-датчик (דוקרן) внутри продукта — непрерывный лог с печи</td></tr>
+      <tr><td>Частота</td><td>Каждая партия</td></tr>
+      <tr><td>Ответственный</td><td>Менеджер производства</td></tr>
+      <tr><td>Запись</td><td>Форма №6</td></tr>
+      <tr><td>Валидация (раз в год)</td><td>Микробиологический тест готового продукта + калибровка мастер-термометра в сертифицированной лаборатории</td></tr>
+      <tr><td>Верификация (каждый день)</td><td>Менеджер QA дополнительно измеряет температуру в центре продукта 1 раз/день</td></tr>
+      <tr><td>Стандарт</td><td>FSIS Cooking Guideline for Meat and Poultry Products (Revised Appendix A), December 2021</td></tr>
+    </table>
+
+    <h3>Откуда взялось 74°C?</h3>
+    <ul>
+      <li>Это уровень, при котором Salmonella и Listeria уничтожаются за &lt;1 секунду (7-log reduction — 99.99999%)</li>
+      <li>FSIS Appendix A даёт альтернативные пары «температура + время»: например, 70°C за 2 мин тоже достаточно</li>
+      <li>В нашей документации принято 74°C как более жёсткое требование — безопаснее при вариации партий</li>
+      <li>Главное: <strong>в центре продукта, не на поверхности</strong>. Толстый батон прогревается изнутри медленнее</li>
+    </ul>
+
+    <div class="card card-danger" style="margin-top:12px">
+      <h3 style="margin-top:0">⚠️ Что делать при отклонении CCP1</h3>
+      <ol>
+        <li><strong>Если продукт пока нагревается и не достиг 72°C</strong> → продолжить термообработку, можно догреть повторно.</li>
+        <li><strong>Если &gt;40 минут провёл при &lt;65°C</strong> → <strong>уничтожить</strong> + запись в журнал корректирующих действий. Это зона активного размножения патогенов.</li>
+        <li><strong>Любое другое отклонение</strong> → остановка партии, сообщение менеджеру качества.</li>
+        <li>Менеджер QA принимает решение:
+          <ul>
+            <li>Взять микробиологическую пробу с партии</li>
+            <li>Заморозить и задержать партию до результатов</li>
+            <li>Заполнить отчёт о несоответствии</li>
+            <li>Открыть корректирующее действие</li>
+          </ul>
+        </li>
+        <li>Органолептическая проверка (внешний вид, запах, вкус) менеджером QA.</li>
+        <li>По результатам лаборатории: <strong>RELEASE / RECALL / УНИЧТОЖЕНИЕ</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>CCP2 · Сушка (для вяленого мяса)</h2>
+
+    <table>
+      <tr><th>Параметр</th><th>Значение</th></tr>
+      <tr><td>Опасность</td><td>Биологическая — рост выживших патогенов и плесеней</td></tr>
+      <tr><td><strong>Критический предел</strong></td><td><strong>Aw ≤ 0.85</strong></td></tr>
+      <tr><td>Метод мониторинга</td><td>Измерение активности воды прибором в лаборатории</td></tr>
+      <tr><td>Частота</td><td>Каждая партия перед выпуском</td></tr>
+      <tr><td>Ответственный</td><td>Менеджер QA</td></tr>
+      <tr><td>Стандарт</td><td>FSIS Compliance Guideline for Meat and Poultry Jerky 2014</td></tr>
+    </table>
+
+    <h3>Что такое Aw?</h3>
+    <p>Activity water — <strong>доступность воды для бактерий</strong>. Не «сколько воды», а «сколько из этой воды бактерия может использовать». Измеряется от 0 до 1.</p>
+    <table>
+      <tr><th>Aw</th><th>Что растёт</th></tr>
+      <tr><td>&gt; 0.90</td><td>Большинство бактерий — свободно</td></tr>
+      <tr><td>0.85–0.90</td><td>Salmonella, E.coli растут</td></tr>
+      <tr><td><strong>≤ 0.85</strong></td><td><strong>Патогены НЕ растут.</strong> Могут выжить старые, но новые не появятся</td></tr>
+      <tr><td>≤ 0.70</td><td>Даже плесени не растут</td></tr>
+      <tr><td>≤ 0.60</td><td>Любая микробиология остановлена</td></tr>
+    </table>
+    <p>Поэтому 0.85 — международная граница «stable shelf» для вяленого. Ниже этого — даже без холодильника продукт безопасен.</p>
+
+    <h3>Почему сушка теряет ~65% воды?</h3>
+    <p>Это эмпирический уровень, при котором у говядины Aw падает до 0.85. Зависит от содержания соли и сахара — соль связывает воду, поэтому солёное мясо сохнет быстрее.</p>
+  </section>
+
+  <section class="card card-accent">
+    <h2>CP1 · Взвешивание пищевых добавок</h2>
+    <p>Это не CCP, а <strong>точка контроля</strong>. Превышение — юридическая проблема, не прямое отравление. Но всё равно контролируется строго.</p>
+
+    <table>
+      <tr><th>Добавка</th><th>Лимит в готовом продукте</th><th>Зачем ограничен</th></tr>
+      <tr><td><strong>Нитрит натрия</strong></td><td><strong>≤ 200 ppm</strong></td><td>Нитрозамины → канцероген</td></tr>
+      <tr><td>Фосфат</td><td>≤ 0.5%</td><td>Может нарушать баланс кальция</td></tr>
+      <tr><td>Alora Red (E129)</td><td>≤ 25 ppm</td><td>Аллергия, возможно поведение у детей</td></tr>
+      <tr><td>Эритробат (E315)</td><td>≤ 150 ppm</td><td>Антиоксидант, регуляторное ограничение</td></tr>
+    </table>
+
+    <p class="small">Источник: תקנות בריאות הציבור (מזון) (תוספי מזון) התשס״א – 2001 (Израиль, постановление о пищевых добавках).</p>
+
+    <h3>Почему нитрит — парадокс</h3>
+    <ul>
+      <li><strong>Мало</strong> (&lt; 120 ppm) — не защищает от Clostridium botulinum → риск ботулизма</li>
+      <li><strong>Много</strong> (&gt; 200 ppm) — образует нитрозамины → канцероген</li>
+      <li>Правильное окно: <strong>120–200 ppm</strong></li>
+      <li>Поэтому нитрит — единственная добавка, где <strong>и верхний и нижний лимит критичны</strong></li>
+    </ul>
+
+    <div class="card card-warn" style="margin-top:12px">
+      <h3 style="margin-top:0">При отклонении CP1</h3>
+      <ol>
+        <li>Если ошибка обнаружена <strong>до смешивания</strong> с мясом → скорректировать вес</li>
+        <li>Если смешано → менеджер QA решает</li>
+        <li>Возможные действия: лабораторный анализ готового продукта ДО отгрузки, RECALL, уничтожение</li>
+        <li>Запись: форма №3 + отчёт о несоответствии</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Другие CP (не критические, но важные)</h2>
+
+    <h3>CP · Приёмка сырья (комната 1)</h3>
+    <ul>
+      <li>Ветеринарная справка + печать муниципального ветеринара + сертификат кашрута</li>
+      <li>Температура в фуре: ≤5°C охлаждённое, −12…−18°C замороженное</li>
+      <li>Срок годности замороженного: ≥ +3 месяца запас</li>
+      <li>Целостность упаковки: без вмятин, разрывов, грязи</li>
+      <li>Аллергенная проверка по обновлённому списку завода</li>
+    </ul>
+
+    <h3>CP · Разморозка (комната 2)</h3>
+    <ul>
+      <li>Температура камеры: 0–10°C (норма 0–4°C)</li>
+      <li>Мясо в конце: ≤ 4°C</li>
+      <li>При выходных и разморозке за 72 ч: камера 7°C, мясо 3°C</li>
+      <li>Срок годности после разморозки: 36 часов от достижения 0–4°C</li>
+      <li>Записи: форма №7 (журнал разморозки)</li>
+    </ul>
+
+    <h3>CP · Обвалка (комната 3)</h3>
+    <ul>
+      <li>Мясо ≤ 8°C, воздух ≤ 20°C</li>
+      <li>Работа волнами, между волнами — мойка + санитайзер (Septocul 4000)</li>
+      <li>Цветовой код: красный инструмент только для говядины</li>
+      <li>Ежедневный контроль температуры + шбер-контроль (бой инвентаря)</li>
+    </ul>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Итоговая сводная таблица всех контрольных точек</h2>
+    <table>
+      <tr>
+        <th>Точка</th><th>Тип</th><th>Предел</th><th>Проверка</th><th>Форма</th>
+      </tr>
+      <tr>
+        <td>Приёмка</td><td><span class="badge badge-cp">CP</span></td><td>T ≤5°C / ≤−12°C, вет. справка</td><td>Каждая поставка</td><td>№1</td>
+      </tr>
+      <tr>
+        <td>Разморозка</td><td><span class="badge badge-cp">CP</span></td><td>Мясо ≤4°C, камера 0–10°C</td><td>Каждая партия</td><td>№7</td>
+      </tr>
+      <tr>
+        <td>Обвалка</td><td><span class="badge badge-cp">CP</span></td><td>Мясо ≤8°C, воздух ≤20°C</td><td>Ежедневно</td><td>№4</td>
+      </tr>
+      <tr>
+        <td>Взвешивание добавок</td><td><span class="badge badge-cp">CP1</span></td><td>Нитрит ≤200, фосфат ≤0.5%</td><td>Каждая партия</td><td>№3</td>
+      </tr>
+      <tr style="background:var(--meat-50)">
+        <td>Печь</td><td><span class="badge badge-ccp">CCP1</span></td><td>≥ 74°C в центре</td><td>Каждая партия</td><td>№6</td>
+      </tr>
+      <tr style="background:var(--meat-50)">
+        <td>Сушка</td><td><span class="badge badge-ccp">CCP2</span></td><td>Aw ≤ 0.85</td><td>Каждая партия</td><td>№6</td>
+      </tr>
+      <tr>
+        <td>Холодильник готовой</td><td><span class="badge badge-cp">CP</span></td><td>+4°C</td><td>Непрерывно</td><td>—</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>🎓 Итог дня 4</h2>
+    <ul>
+      <li>2 CCP на заводе: печь (74°C) и сушка (Aw ≤ 0.85)</li>
+      <li>1 CP1 особый: взвешивание нитрита — юридический лимит 200 ppm</li>
+      <li>Каждое отклонение — запись + решение QA + возможно RECALL</li>
+      <li>Разница валидация vs верификация: доказали 1 раз vs проверяем каждый день</li>
+      <li>Нитрит — парадокс: мало = ботулизм, много = канцероген, окно 120–200 ppm</li>
+    </ul>
+
+    <div class="repeat-box">
+      <div class="repeat-box-title">🔄 Повторение</div>
+      <p><strong>Назови по памяти</strong>:</p>
+      <ol>
+        <li>Температура пастеризации в центре продукта — ?</li>
+        <li>Активность воды для вяленого — ?</li>
+        <li>Нитрит в готовом продукте — ?</li>
+        <li>Температура хранения готового продукта — ?</li>
+        <li>Минимальный срок хранения записей — ?</li>
+      </ol>
+      <p>Ответы: <span style="color:var(--meat-800); font-weight:600">74°C · Aw ≤ 0.85 · 200 ppm · +4°C · 18 месяцев</span></p>
+    </div>
+  </section>
+
+</div>
+
+<div class="day-break"></div>
+
+<!-- ============================== ДЕНЬ 5 ============================== -->
+
+<header class="page-header">
+  <h1>День 5 · PRP — фундамент под HACCP</h1>
+  <p class="subtitle">Гигиена, уборка, шлюзы, вредители, обслуживание — без этого CCP бесполезны</p>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <h2>PRP — это то, что держит весь дом</h2>
+    <p>Можно идеально настроить печь и следить за Aw — но если сотрудник с грязными руками заносит листерию после пастеризации, весь HACCP рассыпается. PRP — <strong>prerequisite programs</strong>, «предварительные программы», — без них CCP не имеет смысла.</p>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Список PRP на твоём заводе</h2>
+    <p>Из оглавления документов Мавов HACCP:</p>
+
+    <table>
+      <tr><th>№</th><th>Название</th><th>Документ</th></tr>
+      <tr><td>1</td><td>Бхина ба-кабала — контроль при приёмке</td><td class="heb">בחינה בקבלה</td></tr>
+      <tr><td>2</td><td>Несоответствующий продукт и возвраты</td><td class="heb">מוצר בלתי מתאים וחזרות</td></tr>
+      <tr><td><strong>3</strong></td><td><strong>Уборка и санитация</strong></td><td class="heb">ניקיון וסניטציה</td></tr>
+      <tr><td>4</td><td>Борьба с вредителями</td><td class="heb">הדברה</td></tr>
+      <tr><td><strong>5</strong></td><td><strong>Личная гигиена</strong></td><td class="heb">היגיינה אישית</td></tr>
+      <tr><td>6</td><td>Техническое обслуживание</td><td class="heb">אחזקה</td></tr>
+      <tr><td>8</td><td>Приём гостей</td><td class="heb">קבלת אורחים</td></tr>
+      <tr><td>9</td><td>Калибровки (тюнинг приборов)</td><td class="heb">כיולים</td></tr>
+      <tr><td>10</td><td>Лаборатория</td><td class="heb">מעבדה</td></tr>
+      <tr><td>11</td><td>Обучение</td><td class="heb">הדרכה</td></tr>
+      <tr><td>12</td><td>Транспортировка</td><td class="heb">הובלת סחורה</td></tr>
+      <tr><td>13</td><td>Обслуживание зданий</td><td class="heb">אחזקת מבנים</td></tr>
+      <tr><td>14</td><td>Идентификация и прослеживаемость</td><td class="heb">זיהוי ועקיבות</td></tr>
+      <tr><td>16</td><td>Контроль документов и записей</td><td class="heb">בקרת מסמכים ורשומות</td></tr>
+    </table>
+  </section>
+
+  <section class="card card-accent">
+    <h2>PRP-5 · Личная гигиена (היגיינה אישית)</h2>
+    <p>Самая важная PRP — потому что человек = главный источник загрязнения после печки.</p>
+
+    <h3>Перед приёмом на работу</h3>
+    <ul>
+      <li>Медицинская справка (аишур рфуи)</li>
+      <li>Обновляется ежегодно или по требованию ветеринара</li>
+      <li>Не допускаются люди с: инфекционными болезнями (брюшной тиф, сальмонеллёз, гепатит, дизентерия), туберкулёзом, кожными заболеваниями (включая гнойные раны на руках/лице/шее), с не водонепроницаемой перевязкой (кроме защиты не-гнойной раны)</li>
+    </ul>
+
+    <h3>Рабочая одежда</h3>
+    <ul>
+      <li>Халат, комбинезон или куртка — <strong>без внешних карманов</strong> (!)</li>
+      <li>Каска или шапочка, для женщин — косынка</li>
+      <li>Сеточка для длинных волос</li>
+      <li>Резиновые сапоги или спец. обувь — <strong>не сандалии</strong></li>
+      <li>Каждый день — чистая одежда после стирки</li>
+      <li>Хранение: личный шкафчик, разделён на две зоны — «рабочая» и «личная»</li>
+    </ul>
+
+    <h3>Вход на производство</h3>
+    <ol>
+      <li>Сапоги в раздевалке надевают</li>
+      <li>Между раздевалкой и входом — <strong>без халата и шапочки</strong></li>
+      <li>Проход через <strong>санитарный барьер</strong>: мытьё сапог, дезинфекция рук</li>
+      <li>На входе в цех надевают халат, шапочку, сетку для бороды, перчатки</li>
+      <li>Дезинфекция рук в санитарной приёмной (מעבר סניטרי)</li>
+    </ol>
+
+    <h3>Перчатки</h3>
+    <ul>
+      <li>Одноразовые — <strong>не прозрачные</strong> (чтобы видно было, если порвутся)</li>
+      <li>Меняются каждые 3 часа или в каждый перерыв</li>
+      <li>Меняются при смене группы продуктов</li>
+    </ul>
+
+    <h3>Запрещено в цехе</h3>
+    <ul>
+      <li>Еда и напитки</li>
+      <li>Стеклянные и бьющиеся предметы</li>
+      <li>Курение и жевание</li>
+      <li>Жвачка</li>
+      <li>Украшения: цепочки, браслеты, серьги, часы, пирсинг, громоздкие кольца</li>
+      <li>Длинные ненакрытые волосы, небритое лицо, лак на ногтях</li>
+    </ul>
+  </section>
+
+  <section class="card card-accent">
+    <h2>PRP-3 · Уборка и санитация (ניקיון וסניטציה)</h2>
+
+    <h3>Принцип «сверху вниз»</h3>
+    <p>Всегда убираем: <strong>стены → столы → пол</strong>. Никогда наоборот — иначе грязь с верхних поверхностей упадёт на уже вымытый пол.</p>
+
+    <h3>Утверждённые моющие средства</h3>
+    <table>
+      <tr><th>Название</th><th>Назначение</th></tr>
+      <tr><td><strong>P7</strong></td><td>Мытьё посуды и рук</td></tr>
+      <tr><td><strong>NL-20F</strong></td><td>Пенообразующее — столы, полы, стены</td></tr>
+      <tr><td><strong>Avnin 10</strong></td><td>Удаление накипи</td></tr>
+      <tr><td><strong>MR-5</strong></td><td>Обезжиривание — печь (раз в неделю)</td></tr>
+      <tr><td><strong>Septocul 4000</strong></td><td>Санитайзер — ножи, поверхности</td></tr>
+      <tr><td><strong>Klorsept / Avonomika</strong></td><td>Хлорный дезинфектант — оборудование</td></tr>
+      <tr><td><strong>Trizol 3</strong></td><td>Ванны для сапог</td></tr>
+    </table>
+    <p class="small">Все одобрены Минздравом Израиля (אישור לשימוש במזון).</p>
+
+    <h3>Расписание уборки</h3>
+    <table>
+      <tr><th>Когда</th><th>Что</th><th>Как</th></tr>
+      <tr>
+        <td>В конце смены</td>
+        <td>Стены, столы, пол</td>
+        <td>Пену NL-20F → скраб → смыв → слив</td>
+      </tr>
+      <tr>
+        <td>В конце смены</td>
+        <td>Ножи, перчатки, съёмные части</td>
+        <td>Пена NL-20F → смыв → сушка</td>
+      </tr>
+      <tr>
+        <td>По необходимости</td>
+        <td>Тумблер, мешалка, мельница</td>
+        <td>Скраб → Avnin 10 → смыв → сушка</td>
+      </tr>
+      <tr>
+        <td>Еженедельно</td>
+        <td>Печь</td>
+        <td>MR-5 → пенообразование → скраб → смыв</td>
+      </tr>
+      <tr>
+        <td>Еженедельно</td>
+        <td>Полки, PVC занавески</td>
+        <td>Смыв + хлор</td>
+      </tr>
+      <tr>
+        <td>Ежедневно</td>
+        <td>Двор и склады</td>
+        <td>Подметание</td>
+      </tr>
+      <tr>
+        <td>Раз в месяц</td>
+        <td>Лампы</td>
+        <td>Протирка</td>
+      </tr>
+      <tr>
+        <td>Раз в неделю</td>
+        <td>Стены цеха</td>
+        <td>Полная мойка</td>
+      </tr>
+      <tr>
+        <td>Раз в год</td>
+        <td>Верхние конструкции, трубы, электротрассы</td>
+        <td>Протирка</td>
+      </tr>
+    </table>
+
+    <h3>Контроль чистоты</h3>
+    <ul>
+      <li>Каждый день <strong>до начала работы</strong> — QA обходит цех и подписывает разрешение на старт</li>
+      <li>Формы 4.1 (контроль производства) и 4.2 (контроль упаковки)</li>
+      <li>Раз в период — <strong>swab-тесты</strong>: мазки с поверхностей в лабораторию</li>
+    </ul>
+  </section>
+
+  <section class="card card-accent">
+    <h2>PRP-4 · Борьба с вредителями (הדברה)</h2>
+    <p>Крысы, мыши, насекомые, птицы — все они могут занести патогены и физические загрязнения.</p>
+    <ul>
+      <li>Договор с лицензированной компанией по дезинсекции/дератизации</li>
+      <li>Ловушки по периметру здания — карта расположения</li>
+      <li>Регулярные отчёты о поимках — анализ тренда</li>
+      <li>Москитные сетки на всех открытых окнах</li>
+      <li>Воздушные завесы на воротах</li>
+      <li>Нельзя оставлять корм или мусор снаружи</li>
+    </ul>
+  </section>
+
+  <section class="card card-accent">
+    <h2>PRP-6 · Техническое обслуживание</h2>
+    <p>Сломанное оборудование = источник физического загрязнения (стружка, болты, пружины) + потеря контроля CCP.</p>
+    <ul>
+      <li>График планового обслуживания на каждый узел</li>
+      <li>После любого ремонта — <strong>полная очистка и санитация</strong> до запуска</li>
+      <li>Смазка только пищевая (NSF H1)</li>
+      <li>Запасные части — из утверждённого списка, никакого «левого» металла</li>
+      <li>Шбер-контроль: ежедневная проверка целостности инструмента</li>
+    </ul>
+  </section>
+
+  <section class="card card-accent">
+    <h2>PRP-9 · Калибровки приборов</h2>
+    <p>Термометр, показывающий 74°C при реальных 68°C — это катастрофа. Поэтому:</p>
+    <ul>
+      <li><strong>Мастер-термометр</strong> — калибровка раз в год в сертифицированной лаборатории</li>
+      <li><strong>Рабочие термометры</strong> — верификация раз в месяц относительно мастер-термометра</li>
+      <li><strong>Печь</strong> — проверка датчиков и систем раз в год</li>
+      <li><strong>Весы</strong> — калибровка по гире известной массы</li>
+      <li><strong>Aw-прибор</strong> — по стандартным растворам</li>
+    </ul>
+  </section>
+
+  <section class="card card-accent">
+    <h2>PRP-14 · Идентификация и прослеживаемость</h2>
+    <p>Требование закона: при обнаружении проблемы нужно за <strong>2 часа</strong> понять, какое сырьё пошло в какую партию и куда ушёл каждый пакет.</p>
+    <ul>
+      <li>Каждая поставка сырья — batch number</li>
+      <li>Каждая партия производства — batch record</li>
+      <li>Каждый пакет — этикетка с датой и номером партии</li>
+      <li>Записи отгрузки: кому, когда, сколько</li>
+      <li>Обратное прослеживание: от пакета → к партии → к сырью → к поставщику</li>
+      <li>Прямое прослеживание: от партии → ко всем клиентам</li>
+    </ul>
+
+    <div class="card card-warn" style="margin-top:12px">
+      <h3 style="margin-top:0">Зачем это нужно</h3>
+      <p>Клиент позвонил: «у меня в колбасе что-то странное». Ты должен за 2 часа: (1) понять, из какой партии, (2) узнать, куда еще ушла эта партия, (3) при необходимости сделать RECALL. Без системы прослеживаемости — будешь отзывать всё подряд.</p>
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Санитарные шлюзы — главный инструмент против листерии</h2>
+    <p>Именно из-за листерии построены санитарные шлюзы. Листерия любит влагу, холод и пребывает в биоплёнках на швах и сливах.</p>
+
+    <h3>Как устроен шлюз (מבואה סניטרית)</h3>
+    <ul>
+      <li>Дверь из грязной зоны ⇒ закрылась ⇒ дверь в чистую зону открывается</li>
+      <li>Внутри: ванна для сапог (Trizol), умывальник с мылом и санитайзером, свежая защитная одежда</li>
+      <li>Односторонний: <strong>назад без полной процедуры нельзя</strong></li>
+      <li>После туалета — тот же шлюз снова</li>
+    </ul>
+
+    <h3>Грязный шлюз (для обратного входа)</h3>
+    <ul>
+      <li>Выход из чистой зоны — отдельный маршрут</li>
+      <li>Чтобы вернуться в чистую — снова через санитарный шлюз (переодеться, помыться)</li>
+      <li>На твоём заводе шлюз — после раздевалки 41 перед входом в чистые комнаты (11, 15, 36)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>🎓 Итог дня 5</h2>
+    <ul>
+      <li>PRP — 14 программ (с 1 по 16, без 7 и 15), фундамент под HACCP</li>
+      <li>Личная гигиена (5) — главная защита чистой зоны от листерии</li>
+      <li>Санитария (3) — 7 утверждённых химикатов, уборка сверху вниз, каждый день по расписанию</li>
+      <li>Калибровки (9) — без них CCP показывает что угодно, не реальность</li>
+      <li>Прослеживаемость (14) — за 2 часа восстановить путь любого пакета</li>
+      <li>Санитарный шлюз — физическое воплощение однонаправленного потока</li>
+    </ul>
+
+    <div class="repeat-box">
+      <div class="repeat-box-title">🔄 Повторение из предыдущих дней</div>
+      <ul>
+        <li>CCP1 = ? (<strong>печь, 74°C в центре</strong>)</li>
+        <li>CCP2 = ? (<strong>сушка, Aw ≤ 0.85</strong>)</li>
+        <li>CP1 = ? (<strong>взвешивание нитрита ≤ 200 ppm</strong>)</li>
+        <li>Какая бактерия растёт при +4°C? (<strong>листерия</strong>)</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<div class="day-break"></div>
+
+<!-- ============================== ДЕНЬ 6 ============================== -->
+
+<header class="page-header">
+  <h1>День 6 · Документация — «не записал — не сделал»</h1>
+  <p class="subtitle">Формы, журналы, batch records, отчёты об отклонениях — всё, что остаётся от HACCP на бумаге</p>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <h2>Золотое правило аудита</h2>
+    <p><strong>«No record = no action».</strong> Если ветеринар или инспектор Минздрава приходит на завод и ты говоришь «мы моем печь каждый понедельник» — но журнала нет — значит, ты <em>не мыл</em>. Точка. Документация — это не бюрократия, это единственное, чем ты можешь доказать, что твой HACCP работает.</p>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Пирамида документации на заводе</h2>
+    <table>
+      <tr><th>Уровень</th><th>Что это</th><th>Пример с «Хом ве-Лов»</th></tr>
+      <tr><td>1. Политика</td><td>Декларация приверженности безопасности пищи</td><td>Подпись владельца/директора</td></tr>
+      <tr><td>2. План HACCP</td><td>Главный документ — анализ рисков, CCP, пределы, мониторинг</td><td>Сакар сиканим (40 стр., обзор 22.1.26)</td></tr>
+      <tr><td>3. Процедуры (<span class="heb">נהלים</span>)</td><td>Как выполнять каждую функцию (14 PRP + 7 CCP-процедур)</td><td>Инструкция №5 «Гигиена», №3 «Уборка», №14 «Прослеживаемость»</td></tr>
+      <tr><td>4. Рабочие инструкции (<span class="heb">הוראות עבודה</span>)</td><td>Шаги на конкретной станции</td><td>Инструкция №1 (приёмка), №2 (разморозка), №3 (кацевия), №4 (переход от печи к упаковке)</td></tr>
+      <tr><td>5. <strong>Формы/журналы</strong> (<span class="heb">טפסים</span>)</td><td>Куда записывают факт — это и есть доказательство</td><td>Форма #1 приёмка, #3 batch record, #4 уборка, #6 печь, #7 разморозка</td></tr>
+      <tr><td>6. Записи (<span class="heb">רשומות</span>)</td><td>Заполненные формы — тот самый «след»</td><td>Все подписанные формы за последние 12–18 месяцев</td></tr>
+    </table>
+    <p class="muted">Каждый уровень ссылается на нижележащий: HACCP → процедура → инструкция → форма → запись.</p>
+  </section>
+
+  <section class="card">
+    <h2>Как выглядит «контролируемый документ»</h2>
+    <p>Из инструкции №16 («Контроль документов и записей»): каждый официальный документ завода <strong>обязан</strong> содержать в шапке:</p>
+    <ul>
+      <li><strong>Номер документа</strong> (например, טופס מס' 6)</li>
+      <li><strong>Название</strong> (например, «Контроль температуры в печи»)</li>
+      <li><strong>Имя заполняющего</strong> (на формах операторов — обязательно)</li>
+      <li><strong>Имя утверждающего</strong> (менеджер QA или директор)</li>
+      <li><strong>Дата редакции</strong> (מהדורה)</li>
+      <li><strong>Количество страниц</strong></li>
+      <li><strong>Название предприятия</strong> — «Хом ве-Лов»</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>Печать «מסמך מבוקר» (контролируемый документ)</strong><br>
+      Ставится <em>вручную</em>, обязательно <strong>не чёрным</strong> цветом (синим, красным), с датой и подписью менеджера QA. Без этой печати — документ недействителен. Печать хранится только в отделе QA.
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Ключевые формы на твоём заводе</h2>
+    <p>Это те листы, которые операторы должны заполнять <em>ежедневно</em>. Пропустил — как будто не сделал.</p>
+
+    <h3>Форма #1 · Приёмка товара (<span class="heb">קבלת סחורה</span>)</h3>
+    <table>
+      <tr><th>Поле</th><th>Что записывают</th></tr>
+      <tr><td>Дата, время</td><td>Когда пришёл грузовик</td></tr>
+      <tr><td>Поставщик</td><td>Только из утверждённого списка</td></tr>
+      <tr><td>№ накладной (<span class="heb">ת.מ</span>)</td><td>Совпадение с заказом</td></tr>
+      <tr><td>Продукт + партия (<span class="heb">אצווה</span>)</td><td>Для обратного прослеживания</td></tr>
+      <tr><td>Количество / вес</td><td>Допуск ±10% от заказа</td></tr>
+      <tr><td><strong>Температура грузовика и продукта</strong></td><td>Охлаждённое ≤ +5°C, замороженное ≤ −12°C</td></tr>
+      <tr><td>Срок годности</td><td>Мясо — остаток ≥ 3 мес (замороженное); соусы/специи — ≥ 12 мес</td></tr>
+      <tr><td>Ветеринарная печать</td><td>Обязательна на мясе, с датой ЭТОГО дня</td></tr>
+      <tr><td>Целостность упаковки</td><td>Без разрывов, грязи, примятости</td></tr>
+      <tr><td>Подпись кладовщика (<span class="heb">מחסנאי</span>)</td><td>Несёт личную ответственность</td></tr>
+    </table>
+
+    <h3>Форма #7 · Разморозка (<span class="heb">הפשרה</span>)</h3>
+    <ul>
+      <li>№ партии сырья</li>
+      <li>Время начала и окончания разморозки</li>
+      <li>Температура в конце: ≤ +4°C</li>
+      <li>Подпись ответственного</li>
+    </ul>
+
+    <h3>Форма #3 · Batch Record (<span class="heb">טופס מלווה לייצור</span>) — самый важный документ</h3>
+    <p><strong>Это сердце прослеживаемости.</strong> Одна форма = одна партия сосисок. Без неё за 2 часа восстановить путь партии невозможно.</p>
+    <table>
+      <tr><th>Поле</th><th>Пример</th></tr>
+      <tr><td>Номер партии (<span class="heb">מנת ייצור</span>)</td><td>2026-107 (день года)</td></tr>
+      <tr><td>Дата и смена</td><td>17.04.2026, утро</td></tr>
+      <tr><td>Продукт</td><td>Сосиски телячьи 200 г, Мехадрин</td></tr>
+      <tr><td>Все ингредиенты + их партии</td><td>Телятина lot 45-2026 / соя lot 18 / нитрит lot Q4-25</td></tr>
+      <tr><td>Вес каждого компонента</td><td>Замешивание: 150 кг мяса + 3 кг соевого белка…</td></tr>
+      <tr><td><strong>Нитрит: расчёт ppm</strong> (CP1)</td><td>150 г NaNO₂ на 750 кг смеси = 200 ppm ✓</td></tr>
+      <tr><td><strong>Печь: T° в центре + время</strong> (CCP1)</td><td>74,5°C за 10 мин ✓ подпись оператора</td></tr>
+      <tr><td><strong>Сушка: Aw после выдержки</strong> (CCP2)</td><td>0,83 ✓ прибор откалиброван 03.04.26</td></tr>
+      <tr><td>Упаковщик, дата, смена</td><td>Ашер, 17.04 16:30</td></tr>
+      <tr><td>Подпись QA (разрешение на отгрузку)</td><td>Без неё партия не уходит со склада</td></tr>
+    </table>
+
+    <h3>Форма #6 · Температура печи (CCP1)</h3>
+    <p>Каждая партия — отдельная строка. В колонке «T°» — <strong>показание калиброванного термометра в центре самого толстого батона</strong>. Если &lt; 74°C — запись в «Отчёт об отклонении» и решение по партии (переварка/утилизация).</p>
+
+    <h3>Формы #4.1 и #4.2 · Уборка и санитация (PRP-3)</h3>
+    <ul>
+      <li>#4.1 — ежедневный утренний осмотр цеха менеджером QA <em>до</em> старта работы</li>
+      <li>#4.2 — график уборки оборудования (ежедневно / еженедельно / ежемесячно)</li>
+      <li>Для каждого объекта: название химиката (P7, NL-20F…), концентрация, время контакта, смыв</li>
+    </ul>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Сроки хранения записей</h2>
+    <p>Из инструкции №16, пункт 4.2 — <strong>ключевое число:</strong></p>
+    <table>
+      <tr><th>Тип записи</th><th>Срок хранения</th></tr>
+      <tr><td>Обычные записи качества (формы приёмки, уборки, температуры)</td><td><strong>12 месяцев</strong> или до даты окончания срока годности (что дольше)</td></tr>
+      <tr><td>Отчёты о корректирующих действиях (פעולה מתקנת)</td><td><strong>18 месяцев</strong></td></tr>
+      <tr><td>Batch records — привязаны к продукту</td><td>До окончания срока годности + ещё минимум 6 месяцев</td></tr>
+      <tr><td>Калибровки</td><td>Весь срок службы прибора + 3 года</td></tr>
+      <tr><td>Обучения</td><td>Весь срок работы сотрудника + 3 года</td></tr>
+    </table>
+    <p class="muted">Раз в год (или полгода) записи переводятся в архив. Архив должен быть доступен по требованию.</p>
+
+    <div class="warn-box">
+      <strong>Почему 18 месяцев для корректировок?</strong><br>
+      Если вскроется проблема позже — ты должен показать, что <em>заметил</em> отклонение и <em>отреагировал</em>. Без этого журнала аудитор может аннулировать сертификацию.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Отчёт об отклонении (<span class="heb">דוח פעולה מתקנת</span>)</h2>
+    <p>Оформляется <strong>каждый раз</strong>, когда:</p>
+    <ul>
+      <li>CCP выходит за предел (печь &lt; 74°C, Aw &gt; 0,85)</li>
+      <li>Нитрит &gt; 200 ppm</li>
+      <li>Обнаружен посторонний предмет</li>
+      <li>Поставка отклонена при приёмке</li>
+      <li>Возврат от клиента</li>
+      <li>Результат лаборатории не соответствует норме</li>
+    </ul>
+
+    <h3>Структура отчёта</h3>
+    <ol>
+      <li><strong>Что произошло</strong> — дата, время, участок, партия</li>
+      <li><strong>Какой предел нарушен</strong> — ссылка на процедуру и критический предел</li>
+      <li><strong>Немедленное действие</strong> — что сделали с пострадавшей партией (изолировали, переварили, утилизировали)</li>
+      <li><strong>Причина</strong> — почему это случилось (сломался датчик, ошибка оператора, нарушение графика…)</li>
+      <li><strong>Корректирующее действие</strong> — что изменили, чтобы не повторилось (калибровка, обучение, ремонт)</li>
+      <li><strong>Проверка эффективности</strong> — через сколько дней и как проверили</li>
+      <li><strong>Подписи</strong> — ответственный, QA, директор</li>
+    </ol>
+
+    <div class="info-box">
+      <strong>Пример.</strong> 15.04.2026, партия 105: термометр показал 72°C в центре батона после 10 мин при 78°C в камере. Партия изолирована → отправлена на переварку (ещё 5 мин). Причина: термопару сбил оператор при загрузке. Действие: повторная калибровка (03.04.26 была последняя, плановая). Изменение: закреплён держатель термопары. Проверка через 7 дней — 10 партий подряд 74,2–74,8°C. Закрыт 22.04.
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Правила заполнения форм — железные</h2>
+    <ol>
+      <li><strong>Чернилами, не карандашом.</strong> Синяя или чёрная паста — не стираемая.</li>
+      <li><strong>Не корректором (Tipp-Ex).</strong> Ошибся — зачеркни одной линией, напиши правильно рядом, поставь подпись и дату исправления.</li>
+      <li><strong>Не оставлять пустые поля.</strong> Если пункт неактуален — пиши «N/A» или «—», не оставляй пусто.</li>
+      <li><strong>Время — в 24-часовом формате.</strong> 14:30, не «2:30 pm».</li>
+      <li><strong>Подпись и полное имя.</strong> Не инициалы. Аудитор должен понять кто именно.</li>
+      <li><strong>В день заполнения.</strong> Не «потом, когда успею» — если записал задним числом, это видно и это нарушение.</li>
+      <li><strong>Никогда не переписывать на чистый лист.</strong> Оригинал всегда важнее красоты.</li>
+    </ol>
+
+    <div class="warn-box">
+      <strong>Аудиторский trick:</strong> проверяющий обычно берёт форму недельной давности и спрашивает сотрудника «вот здесь ваша подпись — что это значит?». Если человек не может объяснить — это провал. Поэтому каждый подписывает только то, что реально сделал и понимает.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Цифровые записи</h2>
+    <p>Из инструкции №16, глава 7: в цифре можно вести:</p>
+    <ul>
+      <li>Автоматический лог температуры в холодильниках (с сигнализацией при отклонении)</li>
+      <li>Формы отдела QA</li>
+      <li>Базу поставщиков и партий</li>
+      <li>Рассылки по сотрудникам</li>
+    </ul>
+    <p><strong>Требования к цифре:</strong></p>
+    <ul>
+      <li>Ежедневный автоматический бэкап на сервер</li>
+      <li>Ежемесячный бэкап на внешний носитель (делает менеджер QA)</li>
+      <li>История изменений — каждое изменение видно, не затирается</li>
+      <li>Доступ по ролям — оператор не может изменить запись QA</li>
+    </ul>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Главное за день</h2>
+    <ul>
+      <li><strong>6 уровней документации</strong>: политика → HACCP → процедуры → инструкции → формы → записи</li>
+      <li><strong>Контролируемый документ</strong> = шапка + печать «מסמך מבוקר» + подпись QA (не чёрным)</li>
+      <li><strong>5 ключевых форм</strong>: #1 приёмка · #7 разморозка · #3 batch record · #6 печь · #4.1/4.2 уборка</li>
+      <li><strong>Batch record</strong> = сердце прослеживаемости, связывает сырьё → производство → отгрузку</li>
+      <li><strong>12 / 18 / срок годности</strong>: обычные записи 12 мес, корректировки 18 мес, batch — до конца срока</li>
+      <li><strong>Отчёт об отклонении</strong>: что / какой предел / немедленное действие / причина / корректировка / проверка / подписи</li>
+      <li><strong>Правила заполнения</strong>: ручка, без корректора, в день выполнения, с подписью и именем</li>
+    </ul>
+
+    <div class="repeat-box">
+      <div class="repeat-box-title">🔄 Повторение всех дней</div>
+      <ul>
+        <li>CCP1 — печь, <strong>74°C</strong> в центре, форма <strong>#6</strong></li>
+        <li>CCP2 — сушка, <strong>Aw ≤ 0,85</strong>, лаборатория</li>
+        <li>CP1 — нитрит <strong>≤ 200 ppm</strong>, запись в batch record</li>
+        <li>Листерия — растёт при <strong>+4°C</strong>, враг №1 после пастеризации</li>
+        <li>Прослеживаемость — <strong>2 часа</strong> на восстановление пути</li>
+        <li>Записи — <strong>18 месяцев</strong> для корректировок, <strong>12</strong> для обычных</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<div class="day-break"></div>
+
+<!-- ============================== ДЕНЬ 7 ============================== -->
+
+<header class="page-header">
+  <h1>День 7 · Экзамен и мастерство</h1>
+  <p class="subtitle">Если ответишь на 80% — ты знаешь HACCP на уровне, которого хватит для запуска завода</p>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <h2>Воскресенье, 26 апреля — день «Х»</h2>
+    <p>Ты прошёл 6 дней: физический завод → продукт и поток → опасности → CCP → PRP → документация. Сегодня — соберём всё вместе. 3 блока: <strong>(1) теория</strong> — критические числа, определения, формы. <strong>(2) сценарии</strong> — что делать, когда что-то пошло не так. <strong>(3) аудитор задаёт вопросы</strong> — самый частый тип на проверках Минздрава/ветеринара.</p>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Шпаргалка перед экзаменом — запомни эти 10 чисел</h2>
+    <table>
+      <tr><th>Число</th><th>Что означает</th></tr>
+      <tr><td><strong>74°C</strong></td><td>CCP1 · в центре батона, печь</td></tr>
+      <tr><td><strong>Aw ≤ 0,85</strong></td><td>CCP2 · после сушки, блокирует бактерии</td></tr>
+      <tr><td><strong>120–200 ppm</strong></td><td>CP1 · окно для нитрита (&lt; 120 — не защищает от ботулизма, &gt; 200 — токсично)</td></tr>
+      <tr><td><strong>+4°C</strong></td><td>Холодильник сырья · и температура, при которой ещё растёт листерия</td></tr>
+      <tr><td><strong>−12…−18°C</strong></td><td>Замороженное мясо при приёмке</td></tr>
+      <tr><td><strong>±10%</strong></td><td>Допуск по весу на приёмке</td></tr>
+      <tr><td><strong>7</strong></td><td>Принципов HACCP · и CCP тоже 7 разрешённых химикатов для уборки</td></tr>
+      <tr><td><strong>2 часа</strong></td><td>Стандарт прослеживаемости · за это время восстановить путь любого пакета</td></tr>
+      <tr><td><strong>12 / 18 месяцев</strong></td><td>Хранение записей · 12 — обычных, 18 — корректировок</td></tr>
+      <tr><td><strong>3 месяца</strong></td><td>Остаточный срок годности у мяса при приёмке (замороженное)</td></tr>
+    </table>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Критерии прохождения</h2>
+    <table>
+      <tr><th>Процент</th><th>Уровень</th><th>Что делать</th></tr>
+      <tr><td>95–100%</td><td>🥇 Мастер HACCP</td><td>Готов к запуску. Проводи обучение сотрудников сам.</td></tr>
+      <tr><td>80–94%</td><td>🥈 Уверенный уровень</td><td>Запуск ок. Перечитай темы, где ошибся. Храни шпаргалку под рукой первый месяц.</td></tr>
+      <tr><td>60–79%</td><td>🥉 Базовый уровень</td><td>Пройди заново дни, где ошибся. Пересдай блоки через 2 дня.</td></tr>
+      <tr><td>&lt; 60%</td><td>⚠️ Нужно повторить</td><td>Вернись к дням 1–6, пройди все квизы заново. Не торопись запускать.</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Что дальше — после экзамена</h2>
+    <h3>Перед запуском производства</h3>
+    <ol>
+      <li>Уточнить <strong>реальные номера комнат</strong> на плане завода (сверить с Мавов и номерами из сакар сиканим)</li>
+      <li>Проверить калибровку всех термометров, датчиков Aw, весов для нитрита</li>
+      <li>Напечатать и заламинировать <strong>процедуры на каждой станции</strong> (приёмка, разморозка, кацевия, печь, сушка, упаковка)</li>
+      <li>Завести физические папки: инструкции · формы · журналы · корректировки</li>
+      <li>Провести <strong>обучение сотрудников</strong> — по инструкции №11 и твоему плану обучения на 2026 год</li>
+      <li>Подписать договор с Мавов на текущий надзор</li>
+      <li>Провести <strong>тестовую партию</strong> — пройти весь процесс от сырья до упаковки с полной документацией</li>
+    </ol>
+
+    <h3>Первые 3 месяца работы</h3>
+    <ul>
+      <li>Ежедневный обход цеха QA <em>до</em> начала работы</li>
+      <li>Еженедельно: пересматривать все записи (особенно формы #6 и Aw)</li>
+      <li>Ежемесячно: верификация — сверить записи с фактом</li>
+      <li>В первый месяц: микробиологический посев на листерию каждую неделю</li>
+    </ul>
+
+    <h3>Через полгода</h3>
+    <ul>
+      <li>Внутренний аудит HACCP-команды (сам + консультант Мавов)</li>
+      <li>Пересмотр плана HACCP — что работает, что не работает</li>
+      <li>Подготовка к <strong>внешнему аудиту</strong> (Минздрав + ветеринар)</li>
+    </ul>
+
+    <div class="info-box">
+      <strong>Главная мысль курса:</strong> HACCP — это не папка, которая лежит на полке. Это <em>ежедневное поведение</em>. Каждый день, в каждой смене, на каждой станции — человек делает то, что безопасно, и записывает это. Когда это становится привычкой — завод работает годами без отзывов продукции.
+    </div>
+  </section>
+
+  <section class="card card-accent">
+    <h2>Финальное повторение · 1 минута</h2>
+    <div class="repeat-box">
+      <div class="repeat-box-title">🔄 Чтобы запомнить навсегда</div>
+      <p><strong>Один продукт — две CCP — одна таблица:</strong></p>
+      <table>
+        <tr><th>Где</th><th>Что</th><th>Предел</th><th>Форма</th></tr>
+        <tr><td>Печь</td><td>CCP1 · температура в центре</td><td>≥ 74°C</td><td>#6</td></tr>
+        <tr><td>Сушка</td><td>CCP2 · активность воды</td><td>Aw ≤ 0,85</td><td>лаборатория</td></tr>
+        <tr><td>Замешивание</td><td>CP1 · нитрит</td><td>120–200 ppm</td><td>#3 batch record</td></tr>
+        <tr><td>Приёмка</td><td>Температура и ветпечать</td><td>≤ +5 / −12°C</td><td>#1</td></tr>
+        <tr><td>Разморозка</td><td>Финальная T°</td><td>≤ +4°C</td><td>#7</td></tr>
+      </table>
+      <p style="margin-top:16px"><strong>Три врага:</strong> Listeria (растёт при +4°C · пост-пастеризация) · C. botulinum (кислород + без нитрита) · Salmonella (сырьё). <strong>Защита:</strong> 74°C → пастеризация · 200 ppm → ботулизм · Aw 0,85 → хранение · однонаправленный поток → пост-контаминация.</p>
+    </div>
+  </section>
+
+</div>
+
+  <div class="footer">
+    <p>Учебник HACCP для команды завода «Хом ве-Лов» · Подготовлено к аудиту SGS 26.04.2026</p>
+  </div>
+</div>
+</body>
+</html>

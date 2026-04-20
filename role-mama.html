@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мама · упаковка · аудит SGS 26.04.2026</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .role-card {
+    background: var(--paper); border-radius: 20px; padding: 32px;
+    margin: 32px 0; box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    border-left: 8px solid var(--success);
+  }
+  .role-header { display: flex; justify-content: space-between; align-items: start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .role-name { font-size: 32px; font-weight: 800; margin: 0; line-height: 1.1; }
+  .role-role { font-size: 16px; color: var(--ink-500); margin-top: 4px; }
+  .zone-badge {
+    padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    white-space: nowrap; background: var(--success); color: white;
+  }
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 720px) { .role-grid { grid-template-columns: 1fr; } }
+  .box { border-radius: 14px; padding: 16px 20px; }
+  .box h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .box.can { background: var(--success-100); color: #14532d; }
+  .box.cant { background: var(--danger-100); color: #7f1d1d; }
+  .box.info { background: var(--info-100); color: #0c4a6e; }
+  .box.warn { background: var(--warm-100); color: #78350f; }
+  .rooms-list { font-family: ui-monospace, monospace; font-size: 15px; font-weight: 600; line-height: 1.8; }
+  .duty-list { margin: 8px 0; padding-left: 22px; }
+  .duty-list li { padding: 4px 0; line-height: 1.5; }
+  .qa { border-top: 2px dashed var(--line); margin-top: 24px; padding-top: 24px; }
+  .qa h3 { color: var(--meat-700); margin-bottom: 16px; }
+  .qa-item { margin: 18px 0; padding: 16px; background: var(--cream); border-radius: 10px; }
+  .qa-q { font-weight: 700; color: var(--ink-900); margin-bottom: 6px; }
+  .qa-q::before { content: "❓ Бен: "; font-weight: 600; color: var(--meat-700); }
+  .qa-a { padding-left: 4px; }
+  .qa-a::before { content: "💬 Я: "; font-weight: 600; color: #0c4a6e; }
+  .deviation { background: var(--warm-100); border-radius: 12px; padding: 16px; margin: 16px 0; }
+  .deviation h4 { color: #78350f; margin: 0 0 12px; }
+  .deviation dl { margin: 0; }
+  .deviation dt { font-weight: 700; margin-top: 8px; color: #7f1d1d; }
+  .deviation dd { margin: 2px 0 0 0; padding-left: 12px; }
+  .forms-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .form-tag {
+    background: var(--info-100); color: #0c4a6e; padding: 4px 12px;
+    border-radius: 999px; font-size: 13px; font-weight: 600;
+    font-family: ui-monospace, monospace;
+  }
+  .back-link {
+    display: inline-block; margin-bottom: 16px; padding: 8px 16px;
+    background: var(--cream); border-radius: 8px; text-decoration: none;
+    color: var(--ink-700); font-weight: 600; font-size: 14px;
+  }
+  @media print {
+    .back-link, .top-nav { display: none; }
+    .role-card { box-shadow: none; border: 2px solid #333; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Карточка роли · Мама</h1>
+  <p class="subtitle">Упаковщица чистой зоны · аудит SGS <strong>вс 26.04.2026</strong></p>
+</header>
+
+<div class="container">
+
+  <a href="index.html" class="back-link">← Общий курс HACCP</a>
+
+  <div style="background: #fef3c7; border-left: 6px solid #f59e0b; padding: 16px 20px; border-radius: 12px; margin-bottom: 24px;">
+    <strong>📋 Это твоя карточка.</strong> Выучи наизусть — твой главный принцип: <strong>«мои руки никогда не касались сырого мяса»</strong>. Моя зона — чистая. Ответы на вопросы Бена в конце. Можно распечатать (Ctrl+P).
+  </div>
+
+  <article class="role-card">
+    <div class="role-header">
+      <div>
+        <h2 class="role-name">Мама</h2>
+        <div class="role-role">Упаковщица чистой зоны · Нарезка, вакуум, этикетка, батч-код</div>
+      </div>
+      <span class="zone-badge">🟢 Чистая зона</span>
+    </div>
+
+    <div class="role-grid">
+      <div class="box info">
+        <h4>🚪 Мой вход</h4>
+        <p>С улицы → раздевалка <strong>41</strong> → санитарный шлюз <strong>13</strong> (чистой зоны)</p>
+      </div>
+      <div class="box can">
+        <h4>✅ Мои комнаты</h4>
+        <div class="rooms-list">6 (после печи) · 7 (упаковка) · 15 (вакуум) · 40 (готовое) · 10 (склад упаковки)</div>
+      </div>
+    </div>
+
+    <div class="box cant">
+      <h4>⛔ Куда НЕЛЬЗЯ — никогда</h4>
+      <p>Вся грязная зона: <strong>1, 2, 3, 4, 5, 9, 14, 42</strong>. Даже если Борис зовёт «помоги там» — нет. Моя чистота — защита продукта.</p>
+    </div>
+
+    <h3>✨ Главное правило (наизусть)</h3>
+    <div class="box warn">
+      <p style="margin: 0; font-size: 17px;"><strong>Мои руки никогда не касались сырого мяса этой партии.</strong> Я принимаю продукт <em>только после печи</em>. Если вышла на улицу — обратно через раздевалку, полная смена одежды.</p>
+    </div>
+
+    <h3>🛠 Что я делаю</h3>
+    <ol class="duty-list">
+      <li>Принимаю тележки из комнаты 6 (после печи, остывшее до +4°C)</li>
+      <li>Первичная упаковка в комнате 7</li>
+      <li>Нарезка + вакуум в комнате 15 (T° ≤23°C)</li>
+      <li>Клею этикетку с <strong>батч-кодом</strong> (например, 2026-112-A-01)</li>
+      <li>Складываю в картоны, перевожу в холодильник 40</li>
+      <li>Ежедневно проверяю T° холодильника 40 (должно быть ≤+4°C)</li>
+    </ol>
+
+    <h3>📄 Мои формы</h3>
+    <div class="forms-tags">
+      <span class="form-tag">№25 упаковка (время, партия, кол-во, герметичность)</span>
+      <span class="form-tag">Контроль T° холодильника 40</span>
+    </div>
+
+    <div class="deviation">
+      <h4>🚨 Что делать при отклонениях</h4>
+      <dl>
+        <dt>Упаковка негерметична (воздух внутри):</dt>
+        <dd>откладываю партию. Пишу Борису. Не отправляю.</dd>
+        <dt>T° холодильника 40 &gt;+4°C:</dt>
+        <dd>звоню Борису. Не выдаю продукт. Ждём, пока холодильник восстановится или перемещаем в запасной.</dd>
+        <dt>Увидела странный запах / цвет продукта:</dt>
+        <dd>не упаковываю. Отдельно. Зову Бориса. Лучше потерять партию, чем клиент заболеет.</dd>
+        <dt>Зашёл посторонний в чистую зону:</dt>
+        <dd>останавливаю работу. Зову Бориса. Никто не входит без переодевания.</dd>
+      </dl>
+    </div>
+
+    <div class="qa">
+      <h3>💼 Что меня спросит Бен и как отвечать</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">Что вы делаете?</div>
+        <div class="qa-a">Упаковываю готовый продукт. Нарезка, вакуум, этикетка, батч-код. Моя зона — комнаты 6, 7, 15, 40, 10.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Куда вам можно ходить, куда нельзя?</div>
+        <div class="qa-a">Можно: чистая зона 6, 7, 15, 40, 10 и раздевалка 41. Нельзя: вся грязная зона 1, 2, 3, 4, 5, 9, 14, 42. Мой шлюз — 13.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как защищаете продукт от бактерий?</div>
+        <div class="qa-a">Перчатки меняю при каждом переходе между задачами. Руки мою каждый час и при загрязнении. Стол и нож протираю санитайзером. Упаковка чистая, вакуум убирает воздух — без воздуха бактерии не живут.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Работаете ли с сырым мясом?</div>
+        <div class="qa-a">Нет, никогда. Только готовое, после печи. Сырьё — не мой участок.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что если увидите странный цвет или запах?</div>
+        <div class="qa-a">Не упаковываю. Откладываю отдельно. Зову Бориса. Лучше одна партия потеряна, чем клиент заболел.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Если упаковка повредилась?</div>
+        <div class="qa-a">В брак, запись в Форму №25. Если много подряд — зову Бориса, проверяем вакуумную машину.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Вы обучены HACCP?</div>
+        <div class="qa-a">Да, прошла 7-дневный курс. Знаю свой участок. Знаю, что мои руки = граница между чистым продуктом и заражением. Раз в год повторяю.</div>
+      </div>
+    </div>
+  </article>
+
+  <div style="background: var(--info-100); border-radius: 14px; padding: 20px; margin: 32px 0;">
+    <h3 style="margin-top: 0; color: #0c4a6e;">📝 Как учить</h3>
+    <ol>
+      <li>Прочитай всю карточку 2–3 раза подряд</li>
+      <li>Закрой текст, попробуй по памяти: <strong>комнаты 6, 7, 15, 40, 10 · шлюз 13 · T° ≤+4°C</strong></li>
+      <li>Пройди общий курс HACCP — <a href="index.html">day1-7</a> (по 35-45 мин на день)</li>
+      <li>В субботу — генеральная репетиция с Борисом на заводе</li>
+      <li>В воскресенье приходит Бен. Не знаешь ответ — «сейчас позову директора». Это <strong>лучше</strong> вранья.</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    <p>Файл: <code>role-mama.html</code> · Обновлено 2026-04-20</p>
+  </div>
+</div>
+
+</body>
+</html>

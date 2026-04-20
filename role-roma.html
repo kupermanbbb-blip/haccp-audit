@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рома · оператор печи · аудит SGS 26.04.2026</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .role-card {
+    background: var(--paper); border-radius: 20px; padding: 32px;
+    margin: 32px 0; box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    border-left: 8px solid var(--meat-600);
+  }
+  .role-header { display: flex; justify-content: space-between; align-items: start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .role-name { font-size: 32px; font-weight: 800; margin: 0; line-height: 1.1; }
+  .role-role { font-size: 16px; color: var(--ink-500); margin-top: 4px; }
+  .zone-badge {
+    padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    white-space: nowrap; background: var(--meat-600); color: white;
+  }
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 720px) { .role-grid { grid-template-columns: 1fr; } }
+  .box { border-radius: 14px; padding: 16px 20px; }
+  .box h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .box.can { background: var(--success-100); color: #14532d; }
+  .box.cant { background: var(--danger-100); color: #7f1d1d; }
+  .box.info { background: var(--info-100); color: #0c4a6e; }
+  .box.warn { background: var(--warm-100); color: #78350f; }
+  .rooms-list { font-family: ui-monospace, monospace; font-size: 15px; font-weight: 600; line-height: 1.8; }
+  .numbers-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+  .big-number {
+    background: var(--meat-50); border: 2px solid var(--meat-600);
+    border-radius: 12px; padding: 12px 16px; text-align: center; min-width: 120px;
+  }
+  .big-number .val { font-size: 22px; font-weight: 800; color: var(--meat-700); }
+  .big-number .lbl { font-size: 12px; color: var(--ink-500); margin-top: 2px; }
+  .duty-list { margin: 8px 0; padding-left: 22px; }
+  .duty-list li { padding: 4px 0; line-height: 1.5; }
+  .qa { border-top: 2px dashed var(--line); margin-top: 24px; padding-top: 24px; }
+  .qa h3 { color: var(--meat-700); margin-bottom: 16px; }
+  .qa-item { margin: 18px 0; padding: 16px; background: var(--cream); border-radius: 10px; }
+  .qa-q { font-weight: 700; color: var(--ink-900); margin-bottom: 6px; }
+  .qa-q::before { content: "❓ Бен: "; font-weight: 600; color: var(--meat-700); }
+  .qa-a { padding-left: 4px; }
+  .qa-a::before { content: "💬 Я: "; font-weight: 600; color: #0c4a6e; }
+  .deviation { background: var(--warm-100); border-radius: 12px; padding: 16px; margin: 16px 0; }
+  .deviation h4 { color: #78350f; margin: 0 0 12px; }
+  .deviation dl { margin: 0; }
+  .deviation dt { font-weight: 700; margin-top: 8px; color: #7f1d1d; }
+  .deviation dd { margin: 2px 0 0 0; padding-left: 12px; }
+  .forms-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .form-tag {
+    background: var(--info-100); color: #0c4a6e; padding: 4px 12px;
+    border-radius: 999px; font-size: 13px; font-weight: 600;
+    font-family: ui-monospace, monospace;
+  }
+  .back-link {
+    display: inline-block; margin-bottom: 16px; padding: 8px 16px;
+    background: var(--cream); border-radius: 8px; text-decoration: none;
+    color: var(--ink-700); font-weight: 600; font-size: 14px;
+  }
+  @media print {
+    .back-link, .top-nav { display: none; }
+    .role-card { box-shadow: none; border: 2px solid #333; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Карточка роли · Рома</h1>
+  <p class="subtitle">Оператор печей · аудит SGS <strong>вс 26.04.2026</strong></p>
+</header>
+
+<div class="container">
+
+  <a href="index.html" class="back-link">← Общий курс HACCP</a>
+
+  <div style="background: #fef3c7; border-left: 6px solid #f59e0b; padding: 16px 20px; border-radius: 12px; margin-bottom: 24px;">
+    <strong>📋 Это твоя карточка.</strong> Выучи наизусть — особенно цифры (74°C, 15 сек, 0.85) и ответы на вопросы Бена в конце. Можно распечатать (Ctrl+P).
+  </div>
+
+  <article class="role-card">
+    <div class="role-header">
+      <div>
+        <h2 class="role-name">Рома — оператор печей</h2>
+        <div class="role-role">Печи Fessmann + ИК-китайская · <strong style="color: var(--meat-700)">CCP1 + CCP2</strong> · <strong style="color: var(--meat-700)">נאמן כשרות</strong> (включение печи по требованию Хабад) · Самая ответственная роль</div>
+      </div>
+      <span class="zone-badge">🔴 Грязная зона до печи</span>
+    </div>
+
+    <div class="box warn" style="margin-bottom: 16px;">
+      <h4>✡️ Кашрут-примечание</h4>
+      <p style="margin: 0;">Я <strong>нееман кашрут (נאמן כשרות)</strong> — верующий, уполномоченный Хабадом. По требованию кашрута Хабад <strong>включение печи</strong> для кошерного продукта делает только машгиах или нееман кашрут. Поэтому именно я запускаю варку — это не HACCP-решение, а кашрут. На аудите Бена это объясняю.</p>
+    </div>
+
+    <div class="role-grid">
+      <div class="box info">
+        <h4>🚪 Мой вход</h4>
+        <p>С улицы → раздевалка <strong>41</strong> → шлюз <strong>14</strong></p>
+      </div>
+      <div class="box can">
+        <h4>✅ Мои комнаты</h4>
+        <div class="rooms-list">3 · 4 · 9 · 42 · <strong style="color: var(--meat-700)">5 (печь)</strong></div>
+      </div>
+    </div>
+
+    <div class="box cant">
+      <h4>⛔ Куда НЕЛЬЗЯ</h4>
+      <p>В чистую зону (7 · 15 · 40). После смены — только через улицу, не через внутренние двери.</p>
+    </div>
+
+    <h3>🔥 Ключевые цифры (наизусть)</h3>
+    <div class="numbers-row">
+      <div class="big-number"><div class="val">≥74°C</div><div class="lbl">CCP1 в центре</div></div>
+      <div class="big-number"><div class="val">≥15 сек</div><div class="lbl">удержание при 74°C</div></div>
+      <div class="big-number"><div class="val">≤0.85</div><div class="lbl">CCP2: Aw сушки</div></div>
+      <div class="big-number"><div class="val">≤6,5 ч</div><div class="lbl">охлаждение 60→10°C</div></div>
+    </div>
+
+    <h3>🛠 Что я делаю</h3>
+    <ol class="duty-list">
+      <li>Принимаю тележки с массой после тамблера (комната 4 → холодильник 42)</li>
+      <li>Загружаю в печь Fessmann (комната 5): варка + копчение</li>
+      <li>Для сушёных — ИК-сушилка (китайская печь в 5)</li>
+      <li><strong>Измеряю T° термометром-иглой в центре</strong> самой толстой сосиски, минимум 3 точки</li>
+      <li>При достижении 74°C — засекаю 15 секунд удержания</li>
+      <li>Для Aw — замер прибором (когда прибор будет)</li>
+      <li>Заполняю Форму №3 по каждой партии</li>
+      <li>Передаю тележку в комнату 6 (холодильник после печи) — <strong>через обработку колёс</strong></li>
+    </ol>
+
+    <h3>📄 Мои формы</h3>
+    <div class="forms-tags">
+      <span class="form-tag">№3 batch record (CCP1+CCP2)</span>
+      <span class="form-tag">№6 сводка печи</span>
+      <span class="form-tag">№9 калибровка термометра</span>
+    </div>
+
+    <div class="deviation">
+      <h4>🚨 Что делать при отклонениях</h4>
+      <dl>
+        <dt>T° в центре &lt;74°C:</dt>
+        <dd>продолжаю варить до 74°C с удержанием 15 сек. В Форме №3 пишу фактическую T° и время. Если печь не тянет — изолирую партию, метка «פסול» (красный), сообщаю Борису.</dd>
+        <dt>Датчик печи показывает странно:</dt>
+        <dd>сверяю с ручным термометром-иглой. Если расхождение &gt;1°C — стоп печи, калибровка. Запись в Форму №9.</dd>
+        <dt>Aw &gt;0.85:</dt>
+        <dd>продлеваю сушку ещё на 2 часа. Если опять &gt;0.85 — партия в «בהמתנה» (жёлтый), лабораторный анализ, Борис решает.</dd>
+        <dt>Печь отключилась (авария):</dt>
+        <dd>засекаю время. Если &lt;30 мин — продолжить со записью. Если &gt;30 мин — партия под подозрение, лаборатория.</dd>
+      </dl>
+    </div>
+
+    <div class="qa">
+      <h3>💼 Что меня спросит Бен и как отвечать</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">Что такое CCP1 на вашем участке?</div>
+        <div class="qa-a">Варка в печи Fessmann, комната 5. Критический предел — <strong>температура в центре продукта ≥74°C при удержании ≥15 секунд</strong>. Ниже — патогены живые (Salmonella, Listeria, E. coli), это угроза здоровью.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как вы измеряете температуру?</div>
+        <div class="qa-a">Термометром-иглой в центре самой толстой сосиски, минимум 3 проверки по партии. Также датчики печи. Сверка с мастер-термометром раз в неделю — запись в Форму №9.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что если температура не достигнута?</div>
+        <div class="qa-a">Продолжаю варку до 74°C + 15 секунд удержания. Если печь не может — изолирую партию, красная метка «פסול», сообщаю директору. Запись в Форму №3 и отдельную в Журнал отклонений.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Где вы можете ходить, где нет?</div>
+        <div class="qa-a">Моя зона: 3, 4, 9, 42, 5. Захожу через шлюз 14 после раздевалки 41. В 7, 15, 40 не хожу — это чистая зона упаковщиков. Если надо — только через улицу.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что такое CCP2?</div>
+        <div class="qa-a">Сушка для сырокопчёных / сыровяленых. Критический предел — <strong>Aw ≤0.85</strong>. Измеряется Aw-прибором. Выше 0.85 — риск роста плесени и бактерий. Сейчас прибор в заказе (китайский двухголовочный), до его прибытия сушёные SKU не производим.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как передаёте продукт в чистую зону?</div>
+        <div class="qa-a">Тележка из печи заезжает в комнату 6 (холодильник после печи). На границе — <strong>обработка колёс</strong> (дезинфекция). В 6 продукт остывает до +4°C, потом мама забирает через шлюз 13. Я в 6 не захожу — только до границы.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Почему именно вы на печи?</div>
+        <div class="qa-a">Я <strong>нееман кашрут</strong> — верующий, уполномоченный Хабадом. По кашруту Хабад включение печи для кошерного продукта делает только машгиах или нееман кашрут. Это требование не HACCP, а кашрута, но я обучен и по HACCP тоже — прошёл курс 7 дней, знаю CCP1 и CCP2 наизусть.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Работаете ли сверх нормы, чтобы успеть?</div>
+        <div class="qa-a">Нет. Продукт важнее сроков. Лучше остановить и подождать, чем выдать не готовое. Даже если поставщик или клиент торопит.</div>
+      </div>
+    </div>
+  </article>
+
+  <div style="background: var(--info-100); border-radius: 14px; padding: 20px; margin: 32px 0;">
+    <h3 style="margin-top: 0; color: #0c4a6e;">📝 Как учить</h3>
+    <ol>
+      <li>Прочитай всю карточку 2–3 раза подряд</li>
+      <li>Закрой текст, попробуй по памяти: <strong>74°C, 15 сек, Aw ≤0.85, нееман кашрут</strong></li>
+      <li>Пройди общий курс HACCP — <a href="index.html">day1-7</a> (по 35-45 мин на день)</li>
+      <li>В субботу — генеральная репетиция с Борисом на заводе</li>
+      <li>В воскресенье приходит Бен. Не знаешь ответ — «сейчас позову директора». Это <strong>лучше</strong> вранья.</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    <p>Файл: <code>role-roma.html</code> · Обновлено 2026-04-20</p>
+  </div>
+</div>
+
+</body>
+</html>

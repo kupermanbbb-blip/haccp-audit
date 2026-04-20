@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Боря · технолог производства · аудит SGS 26.04.2026</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .role-card {
+    background: var(--paper); border-radius: 20px; padding: 32px;
+    margin: 32px 0; box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    border-left: 8px solid var(--meat-600);
+  }
+  .role-header { display: flex; justify-content: space-between; align-items: start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .role-name { font-size: 32px; font-weight: 800; margin: 0; line-height: 1.1; }
+  .role-role { font-size: 16px; color: var(--ink-500); margin-top: 4px; }
+  .zone-badge {
+    padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    white-space: nowrap; background: var(--meat-600); color: white;
+  }
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 720px) { .role-grid { grid-template-columns: 1fr; } }
+  .box { border-radius: 14px; padding: 16px 20px; }
+  .box h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .box.can { background: var(--success-100); color: #14532d; }
+  .box.cant { background: var(--danger-100); color: #7f1d1d; }
+  .box.info { background: var(--info-100); color: #0c4a6e; }
+  .box.warn { background: var(--warm-100); color: #78350f; }
+  .rooms-list { font-family: ui-monospace, monospace; font-size: 15px; font-weight: 600; line-height: 1.8; }
+  .numbers-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+  .big-number {
+    background: var(--meat-50); border: 2px solid var(--meat-600);
+    border-radius: 12px; padding: 12px 16px; text-align: center; min-width: 120px;
+  }
+  .big-number .val { font-size: 22px; font-weight: 800; color: var(--meat-700); }
+  .big-number .lbl { font-size: 12px; color: var(--ink-500); margin-top: 2px; }
+  .duty-list { margin: 8px 0; padding-left: 22px; }
+  .duty-list li { padding: 4px 0; line-height: 1.5; }
+  .qa { border-top: 2px dashed var(--line); margin-top: 24px; padding-top: 24px; }
+  .qa h3 { color: var(--meat-700); margin-bottom: 16px; }
+  .qa-item { margin: 18px 0; padding: 16px; background: var(--cream); border-radius: 10px; }
+  .qa-q { font-weight: 700; color: var(--ink-900); margin-bottom: 6px; }
+  .qa-q::before { content: "❓ Бен: "; font-weight: 600; color: var(--meat-700); }
+  .qa-a { padding-left: 4px; }
+  .qa-a::before { content: "💬 Я: "; font-weight: 600; color: #0c4a6e; }
+  .deviation { background: var(--warm-100); border-radius: 12px; padding: 16px; margin: 16px 0; }
+  .deviation h4 { color: #78350f; margin: 0 0 12px; }
+  .deviation dl { margin: 0; }
+  .deviation dt { font-weight: 700; margin-top: 8px; color: #7f1d1d; }
+  .deviation dd { margin: 2px 0 0 0; padding-left: 12px; }
+  .forms-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .form-tag {
+    background: var(--info-100); color: #0c4a6e; padding: 4px 12px;
+    border-radius: 999px; font-size: 13px; font-weight: 600;
+    font-family: ui-monospace, monospace;
+  }
+  .back-link {
+    display: inline-block; margin-bottom: 16px; padding: 8px 16px;
+    background: var(--cream); border-radius: 8px; text-decoration: none;
+    color: var(--ink-700); font-weight: 600; font-size: 14px;
+  }
+  @media print {
+    .back-link, .top-nav { display: none; }
+    .role-card { box-shadow: none; border: 2px solid #333; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Карточка роли · Боря</h1>
+  <p class="subtitle">Технолог производства · аудит SGS <strong>вс 26.04.2026</strong></p>
+</header>
+
+<div class="container">
+
+  <a href="index.html" class="back-link">← Общий курс HACCP</a>
+
+  <div style="background: #fef3c7; border-left: 6px solid #f59e0b; padding: 16px 20px; border-radius: 12px; margin-bottom: 24px;">
+    <strong>📋 Это твоя карточка.</strong> Выучи наизусть — особенно <strong>120–200 ppm нитрит</strong>, ≤20°C обвалка, ≤10°C фарш, и ответы на вопросы Бена в конце. Можно распечатать (Ctrl+P).
+  </div>
+
+  <article class="role-card">
+    <div class="role-header">
+      <div>
+        <h2 class="role-name">Боря — технолог</h2>
+        <div class="role-role">Производство грязной зоны · Обвалка, фарш, специи, нитрит (<strong>CP1</strong>)</div>
+      </div>
+      <span class="zone-badge">🔴 Грязная зона</span>
+    </div>
+
+    <div class="role-grid">
+      <div class="box info">
+        <h4>🚪 Мой вход</h4>
+        <p>С улицы → раздевалка <strong>41</strong> → шлюз <strong>14</strong></p>
+      </div>
+      <div class="box can">
+        <h4>✅ Мои комнаты</h4>
+        <div class="rooms-list">3 (обвалка) · 4 (фарш/тамблер) · 9 (специи+нитрит) · 42 (холодильник)</div>
+      </div>
+    </div>
+
+    <div class="box cant">
+      <h4>⛔ Куда НЕЛЬЗЯ</h4>
+      <p>Печка (5) — это Рома (нееман кашрут). Вся чистая зона (7, 15, 40). Если надо — только через улицу.</p>
+    </div>
+
+    <h3>🧂 Ключевые цифры (наизусть)</h3>
+    <div class="numbers-row">
+      <div class="big-number"><div class="val">120–200 ppm</div><div class="lbl">нитрит (CP1)</div></div>
+      <div class="big-number"><div class="val">≤20°C</div><div class="lbl">комната обвалки</div></div>
+      <div class="big-number"><div class="val">≤10°C</div><div class="lbl">T° фарша</div></div>
+      <div class="big-number"><div class="val">≥12 ч</div><div class="lbl">тамблер выдержка</div></div>
+    </div>
+
+    <h3>🛠 Что я делаю</h3>
+    <ol class="duty-list">
+      <li><strong>Обвалка говядины</strong> (комната 3, T° ≤20°C) — красный инвентарь, синие перчатки</li>
+      <li><strong>Помол фарша, тамблер</strong> (комната 4, T° продукта ≤10°C) — выдержка минимум 12 часов</li>
+      <li><strong>Взвешивание нитрита и специй</strong> (комната 9) — это CP1, <strong>120–200 ppm</strong> нитрита</li>
+      <li>Наполнение фарша в синтетическую оболочку (робот-шприц)</li>
+      <li>Передача тележки в 42 (холодильник до печи)</li>
+    </ol>
+
+    <h3>📄 Мои формы</h3>
+    <div class="forms-tags">
+      <span class="form-tag">№3 — обвалка, фарш, специи</span>
+      <span class="form-tag">№7 разморозка</span>
+      <span class="form-tag">№4 тамблер</span>
+    </div>
+
+    <div class="deviation">
+      <h4>🚨 Что делать при отклонениях</h4>
+      <dl>
+        <dt>Нитрит просыпался:</dt>
+        <dd>собрать в пакет с пометкой «нитрит-отход», пол промыть. Одежду сменить. Запись в журнал.</dd>
+        <dt>Весы показывают странно:</dt>
+        <dd>повторить взвешивание на контрольных гирьках. Если расхождение — стоп, звать Бориса, заменить весы.</dd>
+        <dt>Комната 3 &gt;20°C:</dt>
+        <dd>стоп обвалки. Проверить кондиционер. Ждать остывания. Мясо в 42 или 1+43.</dd>
+        <dt>Фарш &gt;10°C:</dt>
+        <dd>стоп тамблера. В холодильник. Продолжить, когда остынет.</dd>
+      </dl>
+    </div>
+
+    <div class="qa">
+      <h3>💼 Что меня спросит Бен и как отвечать</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">Что такое CP1 на вашем участке?</div>
+        <div class="qa-a">Взвешивание нитрита в комнате 9. Предел — <strong>120–200 ppm в готовом продукте</strong>. Ниже — нет защиты от ботулизма. Выше — закон Израиля нарушен.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Почему именно нитрит?</div>
+        <div class="qa-a">Нитрит блокирует Clostridium botulinum — микроб, выделяющий смертельный токсин. Даёт розовый цвет колбасе. Взвешиваю точно по рецепту, пишу в Форму №3 фактический вес.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Где вы моете руки?</div>
+        <div class="qa-a">В шлюзе 14 при входе — с мылом + санитайзер. При смене задачи (фарш → специи) — снова мою. После туалета — мою + санитайзер. Прикоснулся к полу, мусору, лицу — мою.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что если нитрит оказался 250 ppm случайно?</div>
+        <div class="qa-a">Изолирую партию сразу. Сообщаю Борису. Не варим. Партия на «פסול». Corrective action — почему случилось, проверка весов, переобучение.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Куда вам нельзя?</div>
+        <div class="qa-a">Печка (комната 5) — это участок Ромы (он нееман кашрут, по Хабаду включение печи делает верующий). Вся чистая зона (7, 15, 40) — мама и папа. Если надо перейти — через улицу, раздевалка 41, шлюз 13.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Какой инвентарь какого цвета?</div>
+        <div class="qa-a">Красный — обвалка (3). Синий — специи (9). Никогда не переношу между комнатами. Цвет = адрес инструмента, ошибка = кросс-контаминация.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что было вчера вечером после смены?</div>
+        <div class="qa-a">Всё оборудование промыто пенным NL-20F (2–5%, 50–60°C, 10 мин). Смыл водой. Санитайзер Septocul 4000 (0,5%). Пол — Klorsept (200 ppm). Запись в Форму 4.1. Утром Борис проверил.</div>
+      </div>
+    </div>
+  </article>
+
+  <div style="background: var(--info-100); border-radius: 14px; padding: 20px; margin: 32px 0;">
+    <h3 style="margin-top: 0; color: #0c4a6e;">📝 Как учить</h3>
+    <ol>
+      <li>Прочитай всю карточку 2–3 раза подряд</li>
+      <li>Закрой текст, попробуй по памяти: <strong>120–200 ppm нитрит, ≤20°C обвалка, ≤10°C фарш</strong></li>
+      <li>Пройди общий курс HACCP — <a href="index.html">day1-7</a> (по 35-45 мин на день)</li>
+      <li>В субботу — генеральная репетиция с Борисом на заводе</li>
+      <li>В воскресенье приходит Бен. Не знаешь ответ — «сейчас позову директора». Это <strong>лучше</strong> вранья.</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    <p>Файл: <code>role-borya.html</code> · Обновлено 2026-04-20</p>
+  </div>
+</div>
+
+</body>
+</html>

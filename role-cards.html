@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карточки ролей · «Хом ве-Лов» · аудит SGS 26.04.2026</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .role-nav {
+    position: sticky; top: 0; background: var(--cream); z-index: 10;
+    display: flex; gap: 6px; padding: 12px 0; margin-bottom: 24px;
+    border-bottom: 2px solid var(--line); flex-wrap: wrap;
+  }
+  .role-nav a {
+    padding: 8px 14px; border-radius: 999px; text-decoration: none;
+    font-weight: 600; font-size: 14px; border: 2px solid transparent;
+  }
+  .role-nav a.dirty { background: var(--meat-100); color: var(--meat-900); }
+  .role-nav a.clean { background: var(--success-100); color: #14532d; }
+  .role-nav a:hover { border-color: currentColor; }
+
+  .role-card {
+    background: var(--paper); border-radius: 20px; padding: 32px;
+    margin: 32px 0; box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    scroll-margin-top: 80px;
+  }
+  .role-card.zone-dirty { border-left: 8px solid var(--meat-600); }
+  .role-card.zone-clean { border-left: 8px solid var(--success); }
+
+  .role-header { display: flex; justify-content: space-between; align-items: start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .role-name { font-size: 32px; font-weight: 800; margin: 0; line-height: 1.1; }
+  .role-role { font-size: 16px; color: var(--ink-500); margin-top: 4px; }
+  .zone-badge {
+    padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    white-space: nowrap;
+  }
+  .zone-badge.dirty { background: var(--meat-600); color: white; }
+  .zone-badge.clean { background: var(--success); color: white; }
+
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 720px) { .role-grid { grid-template-columns: 1fr; } }
+
+  .box { border-radius: 14px; padding: 16px 20px; }
+  .box h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .box.can { background: var(--success-100); color: #14532d; }
+  .box.cant { background: var(--danger-100); color: #7f1d1d; }
+  .box.info { background: var(--info-100); color: #0c4a6e; }
+  .box.warn { background: var(--warm-100); color: #78350f; }
+
+  .rooms-list { font-family: ui-monospace, monospace; font-size: 15px; font-weight: 600; line-height: 1.8; }
+
+  .numbers-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+  .big-number {
+    background: var(--meat-50); border: 2px solid var(--meat-600);
+    border-radius: 12px; padding: 12px 16px; text-align: center; min-width: 120px;
+  }
+  .big-number .val { font-size: 22px; font-weight: 800; color: var(--meat-700); }
+  .big-number .lbl { font-size: 12px; color: var(--ink-500); margin-top: 2px; }
+
+  .duty-list { margin: 8px 0; padding-left: 22px; }
+  .duty-list li { padding: 4px 0; line-height: 1.5; }
+
+  .qa { border-top: 2px dashed var(--line); margin-top: 24px; padding-top: 24px; }
+  .qa h3 { color: var(--meat-700); margin-bottom: 16px; }
+  .qa-item { margin: 18px 0; padding: 16px; background: var(--cream); border-radius: 10px; }
+  .qa-q { font-weight: 700; color: var(--ink-900); margin-bottom: 6px; }
+  .qa-q::before { content: "❓ Бен: "; font-weight: 600; color: var(--meat-700); }
+  .qa-a { padding-left: 4px; }
+  .qa-a::before { content: "💬 Я: "; font-weight: 600; color: #0c4a6e; }
+
+  .deviation { background: var(--warm-100); border-radius: 12px; padding: 16px; margin: 16px 0; }
+  .deviation h4 { color: #78350f; margin: 0 0 12px; }
+  .deviation dl { margin: 0; }
+  .deviation dt { font-weight: 700; margin-top: 8px; color: #7f1d1d; }
+  .deviation dd { margin: 2px 0 0 0; padding-left: 12px; }
+
+  .forms-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .form-tag {
+    background: var(--info-100); color: #0c4a6e; padding: 4px 12px;
+    border-radius: 999px; font-size: 13px; font-weight: 600;
+    font-family: ui-monospace, monospace;
+  }
+
+  @media print {
+    .role-nav, .top-nav { display: none; }
+    .role-card { page-break-after: always; box-shadow: none; border: 2px solid #333; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Карточки ролей</h1>
+  <p class="subtitle">Кто, где, что делает · Ответы Бену (SGS) на аудите <strong>вс 26.04.2026</strong></p>
+</header>
+
+<div class="container">
+
+  <div style="background: #fef3c7; border-left: 6px solid #f59e0b; padding: 16px 20px; border-radius: 12px; margin-bottom: 24px;">
+    <strong>📋 Как пользоваться:</strong> каждый сотрудник изучает <em>свою</em> карточку наизусть.
+    Можно распечатать (Ctrl+P) — каждая карточка на отдельной странице.
+    Общий курс HACCP — в <a href="index.html">7-дневном курсе</a>.
+  </div>
+
+  <nav class="role-nav">
+    <a href="#boris" class="dirty">🔴 Борис · директор</a>
+    <a href="#borya" class="dirty">🔴 Рома · печь · נאמן כשרות</a>
+    <a href="#roma" class="dirty">🔴 Боря · технолог · производство</a>
+    <a href="#mama" class="clean">🟢 Мама · упаковка</a>
+    <a href="#papa" class="clean">🟢 Папа · упаковка</a>
+  </nav>
+
+  <!-- ========== БОРИС ========== -->
+  <article id="boris" class="role-card zone-dirty">
+    <div class="role-header">
+      <div>
+        <h2 class="role-name">Борис Куперман</h2>
+        <div class="role-role">Директор завода · Глава команды HACCP · Менеджер QA · Приёмщик</div>
+      </div>
+      <span class="zone-badge dirty">🔴 Грязная зона + контроль всего</span>
+    </div>
+
+    <div class="role-grid">
+      <div class="box info">
+        <h4>🚪 Мой вход</h4>
+        <p>С улицы → раздевалка <strong>41</strong> → санитарный шлюз <strong>14</strong> (грязной зоны)</p>
+      </div>
+      <div class="box can">
+        <h4>✅ Мои комнаты</h4>
+        <div class="rooms-list">14 · 1+43 · 2 · 3 · 4 · 9 · 42 · 5 · 6 · офис</div>
+      </div>
+    </div>
+
+    <div class="box cant">
+      <h4>⛔ Куда НЕЛЬЗЯ сразу</h4>
+      <p>В чистую зону (7 · 15 · 40) после работы в грязной — <strong>только через улицу</strong> → 41 → 13. Переодеться полностью.</p>
+    </div>
+
+    <h3>🛠 Что я делаю</h3>
+    <ol class="duty-list">
+      <li><strong>Приёмка сырья</strong> в 14: температура фургона, ветсертификат, печать кашрута, целостность упаковки, сверка накладной</li>
+      <li><strong>Контроль всех CCP и CP</strong> — утренний обход каждой точки</li>
+      <li><strong>Подписываю все формы</strong> в конце смены</li>
+      <li><strong>Решаю все отклонения</strong> — что на «פסול», что переварить, что в лабораторию</li>
+      <li><strong>Мониторю холодильники</strong> по SMS-логгерам</li>
+      <li><strong>Веду календарь</strong>: обучение, аудиты, лабораторные тесты, визиты</li>
+      <li><strong>Контакты</strong>: ветврач, машгиах, Шломи Софер, лаборатория</li>
+    </ol>
+
+    <h3>📄 Мои формы</h3>
+    <div class="forms-tags">
+      <span class="form-tag">№1 приёмка</span>
+      <span class="form-tag">№3 batch record (финальная подпись)</span>
+      <span class="form-tag">№6 печь</span>
+      <span class="form-tag">№9 калибровки</span>
+      <span class="form-tag">№14 отгрузка</span>
+      <span class="form-tag">Журнал отклонений</span>
+      <span class="form-tag">Журнал визитов</span>
+    </div>
+
+    <div class="deviation">
+      <h4>🚨 Что делать при отклонениях</h4>
+      <dl>
+        <dt>Холодильник не держит T°:</dt>
+        <dd>остановить выдачу → Журнал отклонений → проба в лабораторию → вызов техника</dd>
+        <dt>Печь не достигла 74°C:</dt>
+        <dd>продлить варку ИЛИ партия «פסול» → Форма №3 → corrective action</dd>
+        <dt>Клиент жалуется:</dt>
+        <dd>по батч-коду найти все формы партии <strong>за 2 часа</strong> → анализ → при угрозе recall Class I/II/III</dd>
+        <dt>Минздрав пришёл:</dt>
+        <dd>показать формы за последние 3 месяца, план HACCP, последний сакар-сиканим, протоколы команды HACCP</dd>
+      </dl>
+    </div>
+
+    <div class="qa">
+      <h3>💼 Что меня спросит Бен и как отвечать</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">Расскажите про ваш HACCP-план.</div>
+        <div class="qa-a">Продукт — колбасы, сосиски и сушёное мясо, термически обработанные, кошерные Хабад. HACCP по Codex Alimentarius. <strong>Три контрольные точки:</strong> CCP1 — варка 74°C в центре продукта с удержанием ≥15 секунд (печь Fessmann, комната 5). CCP2 — сушка Aw ≤0.85 для сухих SKU (ИК-печь, комната 5). CP1 — нитрит 120–200 ppm (весы, комната 9).</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Кто в команде HACCP?</div>
+        <div class="qa-a">Глава — я, Борис. Владелец — Михаэль Куперман. Начальник производства — Пётр. Технолог — Боря (производство грязной зоны). Оператор печи — Рома, он <strong>нееман кашрут</strong> (по требованию кашрута Хабад включение печи делает верующий). Внешний консультант по QA — Шломи Софер (фирма Мавов). Ветврач — д-р Йогев Кауфман. Команда собирается минимум раз в год, протоколы в папке HACCP.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как обучен персонал?</div>
+        <div class="qa-a">Все 5 сотрудников прошли 7-дневный курс HACCP. У каждого карточка роли на рабочем месте с маршрутом, формами, ответами на отклонения. Первое обучение — до старта производства, ежегодное повторение. Форма обучения №9.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что если откажет печь во время варки?</div>
+        <div class="qa-a">Оператор (Рома) записывает в Форму №3 фактическую T° и время. При T° &lt;74°C продлеваем варку до достижения. Если печь не тянет — партия изолируется, метка «פסול», запись в Журнал отклонений, corrective action. Продукт на уничтожение, не в продажу.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Покажите документацию последней партии.</div>
+        <div class="qa-a">По батч-коду (например, <code>2026-112-A-01</code> = 22 апреля, смена A, линия 1) открываю папку: Форма №1 (приёмка сырья с ветсертификатом), Форма №7 (разморозка), Форма №3 (полный цикл с CCP1/CCP2/CP1), Форма №25 (упаковка), Форма №14 (отгрузка). Все подписи на месте. Хранение 3 года.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как защищаетесь от листерии?</div>
+        <div class="qa-a">Физическое разделение зон — группа производства (14) и группа упаковки (13) не встречаются внутри завода. Еженедельные смывы поверхностей чистой зоны (5, 6, 7, 15, 40). Санитация после каждой смены по плану PRP-3. Химикаты от Shachar Chemicals, Ariel. Цветовая кодировка инвентаря.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Покажите recall-процедуру.</div>
+        <div class="qa-a">Процедура PRP-2. Классификация Class I (угроза здоровью — полный отзыв, СМИ, СМС), Class II (возможный вред — обзвон клиентов), Class III (косметика — замена при следующей поставке). По батч-коду за 2 часа нахожу всех клиентов партии. Mock recall раз в год, результат в папке HACCP.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Кто отвечает за CCP, если вас нет?</div>
+        <div class="qa-a">Зам — Пётр Куперман, начальник производства. Прошёл то же обучение. На печи — Рома (нееман кашрут, Хабад). Если выпадает больше одного из ключевых сотрудников — производство останавливается, это написано в процедуре.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ========== БОРЯ ========== -->
+  <article id="borya" class="role-card zone-dirty">
+    <div class="role-header">
+      <div>
+        <h2 class="role-name">Рома — оператор печей</h2>
+        <div class="role-role">Печи Fessmann + ИК-китайская · <strong style="color: var(--meat-700)">CCP1 + CCP2</strong> · <strong style="color: var(--meat-700)">נאמן כשרות</strong> (включение печи по требованию Хабад) · Самая ответственная роль</div>
+      </div>
+      <span class="zone-badge dirty">🔴 Грязная зона до печи</span>
+    </div>
+
+    <div class="box warn" style="margin-bottom: 16px;">
+      <h4>✡️ Кашрут-примечание</h4>
+      <p style="margin: 0;">Я <strong>нееман кашрут (נאמן כשרות)</strong> — верующий, уполномоченный Хабадом. По требованию кашрута Хабад <strong>включение печи</strong> для кошерного продукта делает только машгиах или нееман кашрут. Поэтому именно я запускаю варку — это не HACCP-решение, а кашрут. На аудите Бена это объясняю.</p>
+    </div>
+
+    <div class="role-grid">
+      <div class="box info">
+        <h4>🚪 Мой вход</h4>
+        <p>С улицы → раздевалка <strong>41</strong> → шлюз <strong>14</strong></p>
+      </div>
+      <div class="box can">
+        <h4>✅ Мои комнаты</h4>
+        <div class="rooms-list">3 · 4 · 9 · 42 · <strong style="color: var(--meat-700)">5 (печь)</strong></div>
+      </div>
+    </div>
+
+    <div class="box cant">
+      <h4>⛔ Куда НЕЛЬЗЯ</h4>
+      <p>В чистую зону (7 · 15 · 40). После смены — только через улицу, не через внутренние двери.</p>
+    </div>
+
+    <h3>🔥 Ключевые цифры (наизусть)</h3>
+    <div class="numbers-row">
+      <div class="big-number"><div class="val">≥74°C</div><div class="lbl">CCP1 в центре</div></div>
+      <div class="big-number"><div class="val">≥15 сек</div><div class="lbl">удержание при 74°C</div></div>
+      <div class="big-number"><div class="val">≤0.85</div><div class="lbl">CCP2: Aw сушки</div></div>
+      <div class="big-number"><div class="val">≤6,5 ч</div><div class="lbl">охлаждение 60→10°C</div></div>
+    </div>
+
+    <h3>🛠 Что я делаю</h3>
+    <ol class="duty-list">
+      <li>Принимаю тележки с массой после тамблера (комната 4 → холодильник 42)</li>
+      <li>Загружаю в печь Fessmann (комната 5): варка + копчение</li>
+      <li>Для сушёных — ИК-сушилка (китайская печь в 5)</li>
+      <li><strong>Измеряю T° термометром-иглой в центре</strong> самой толстой сосиски, минимум 3 точки</li>
+      <li>При достижении 74°C — засекаю 15 секунд удержания</li>
+      <li>Для Aw — замер прибором (когда прибор будет)</li>
+      <li>Заполняю Форму №3 по каждой партии</li>
+      <li>Передаю тележку в комнату 6 (холодильник после печи) — <strong>через обработку колёс</strong></li>
+    </ol>
+
+    <h3>📄 Мои формы</h3>
+    <div class="forms-tags">
+      <span class="form-tag">№3 batch record (CCP1+CCP2)</span>
+      <span class="form-tag">№6 сводка печи</span>
+      <span class="form-tag">№9 калибровка термометра</span>
+    </div>
+
+    <div class="deviation">
+      <h4>🚨 Что делать при отклонениях</h4>
+      <dl>
+        <dt>T° в центре &lt;74°C:</dt>
+        <dd>продолжаю варить до 74°C с удержанием 15 сек. В Форме №3 пишу фактическую T° и время. Если печь не тянет — изолирую партию, метка «פסול» (красный), сообщаю Борису.</dd>
+        <dt>Датчик печи показывает странно:</dt>
+        <dd>сверяю с ручным термометром-иглой. Если расхождение &gt;1°C — стоп печи, калибровка. Запись в Форму №9.</dd>
+        <dt>Aw &gt;0.85:</dt>
+        <dd>продлеваю сушку ещё на 2 часа. Если опять &gt;0.85 — партия в «בהמתנה» (жёлтый), лабораторный анализ, Борис решает.</dd>
+        <dt>Печь отключилась (авария):</dt>
+        <dd>засекаю время. Если &lt;30 мин — продолжить со записью. Если &gt;30 мин — партия под подозрение, лаборатория.</dd>
+      </dl>
+    </div>
+
+    <div class="qa">
+      <h3>💼 Что меня спросит Бен и как отвечать</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">Что такое CCP1 на вашем участке?</div>
+        <div class="qa-a">Варка в печи Fessmann, комната 5. Критический предел — <strong>температура в центре продукта ≥74°C при удержании ≥15 секунд</strong>. Ниже — патогены живые (Salmonella, Listeria, E. coli), это угроза здоровью.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как вы измеряете температуру?</div>
+        <div class="qa-a">Термометром-иглой в центре самой толстой сосиски, минимум 3 проверки по партии. Также датчики печи. Сверка с мастер-термометром раз в неделю — запись в Форму №9.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что если температура не достигнута?</div>
+        <div class="qa-a">Продолжаю варку до 74°C + 15 секунд удержания. Если печь не может — изолирую партию, красная метка «פסול», сообщаю директору. Запись в Форму №3 и отдельную в Журнал отклонений.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Где вы можете ходить, где нет?</div>
+        <div class="qa-a">Моя зона: 3, 4, 9, 42, 5. Захожу через шлюз 14 после раздевалки 41. В 7, 15, 40 не хожу — это чистая зона упаковщиков. Если надо — только через улицу.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что такое CCP2?</div>
+        <div class="qa-a">Сушка для сырокопчёных / сыровяленых. Критический предел — <strong>Aw ≤0.85</strong>. Измеряется Aw-прибором. Выше 0.85 — риск роста плесени и бактерий. Сейчас прибор в заказе (китайский двухголовочный), до его прибытия сушёные SKU не производим.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как передаёте продукт в чистую зону?</div>
+        <div class="qa-a">Тележка из печи заезжает в комнату 6 (холодильник после печи). На границе — <strong>обработка колёс</strong> (дезинфекция). В 6 продукт остывает до +4°C, потом мама забирает через шлюз 13. Я в 6 не захожу — только до границы.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Почему именно вы на печи?</div>
+        <div class="qa-a">Я <strong>нееман кашрут</strong> — верующий, уполномоченный Хабадом. По кашруту Хабад включение печи для кошерного продукта делает только машгиах или нееман кашрут. Это требование не HACCP, а кашрута, но я обучен и по HACCP тоже — прошёл курс 7 дней, знаю CCP1 и CCP2 наизусть.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Работаете ли сверх нормы, чтобы успеть?</div>
+        <div class="qa-a">Нет. Продукт важнее сроков. Лучше остановить и подождать, чем выдать не готовое. Даже если поставщик или клиент торопит.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ========== БОРЯ ========== -->
+  <article id="roma" class="role-card zone-dirty">
+    <div class="role-header">
+      <div>
+        <h2 class="role-name">Боря — технолог</h2>
+        <div class="role-role">Производство грязной зоны · Обвалка, фарш, специи, нитрит (<strong>CP1</strong>)</div>
+      </div>
+      <span class="zone-badge dirty">🔴 Грязная зона</span>
+    </div>
+
+    <div class="role-grid">
+      <div class="box info">
+        <h4>🚪 Мой вход</h4>
+        <p>С улицы → раздевалка <strong>41</strong> → шлюз <strong>14</strong></p>
+      </div>
+      <div class="box can">
+        <h4>✅ Мои комнаты</h4>
+        <div class="rooms-list">3 (обвалка) · 4 (фарш/тамблер) · 9 (специи+нитрит) · 42 (холодильник)</div>
+      </div>
+    </div>
+
+    <div class="box cant">
+      <h4>⛔ Куда НЕЛЬЗЯ</h4>
+      <p>Печка (5) — это Рома (нееман кашрут). Вся чистая зона (7, 15, 40). Если надо — только через улицу.</p>
+    </div>
+
+    <h3>🧂 Ключевые цифры (наизусть)</h3>
+    <div class="numbers-row">
+      <div class="big-number"><div class="val">120–200 ppm</div><div class="lbl">нитрит (CP1)</div></div>
+      <div class="big-number"><div class="val">≤20°C</div><div class="lbl">комната обвалки</div></div>
+      <div class="big-number"><div class="val">≤10°C</div><div class="lbl">T° фарша</div></div>
+      <div class="big-number"><div class="val">≥12 ч</div><div class="lbl">тамблер выдержка</div></div>
+    </div>
+
+    <h3>🛠 Что я делаю</h3>
+    <ol class="duty-list">
+      <li><strong>Обвалка говядины</strong> (комната 3, T° ≤20°C) — красный инвентарь, синие перчатки</li>
+      <li><strong>Помол фарша, тамблер</strong> (комната 4, T° продукта ≤10°C) — выдержка минимум 12 часов</li>
+      <li><strong>Взвешивание нитрита и специй</strong> (комната 9) — это CP1, <strong>120–200 ppm</strong> нитрита</li>
+      <li>Наполнение фарша в синтетическую оболочку (робот-шприц)</li>
+      <li>Передача тележки в 42 (холодильник до печи)</li>
+    </ol>
+
+    <h3>📄 Мои формы</h3>
+    <div class="forms-tags">
+      <span class="form-tag">№3 — обвалка, фарш, специи</span>
+      <span class="form-tag">№7 разморозка</span>
+      <span class="form-tag">№4 тамблер</span>
+    </div>
+
+    <div class="deviation">
+      <h4>🚨 Что делать при отклонениях</h4>
+      <dl>
+        <dt>Нитрит просыпался:</dt>
+        <dd>собрать в пакет с пометкой «нитрит-отход», пол промыть. Одежду сменить. Запись в журнал.</dd>
+        <dt>Весы показывают странно:</dt>
+        <dd>повторить взвешивание на контрольных гирьках. Если расхождение — стоп, звать Бориса, заменить весы.</dd>
+        <dt>Комната 3 &gt;20°C:</dt>
+        <dd>стоп обвалки. Проверить кондиционер. Ждать остывания. Мясо в 42 или 1+43.</dd>
+        <dt>Фарш &gt;10°C:</dt>
+        <dd>стоп тамблера. В холодильник. Продолжить, когда остынет.</dd>
+      </dl>
+    </div>
+
+    <div class="qa">
+      <h3>💼 Что меня спросит Бен и как отвечать</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">Что такое CP1 на вашем участке?</div>
+        <div class="qa-a">Взвешивание нитрита в комнате 9. Предел — <strong>120–200 ppm в готовом продукте</strong>. Ниже — нет защиты от ботулизма. Выше — закон Израиля нарушен.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Почему именно нитрит?</div>
+        <div class="qa-a">Нитрит блокирует Clostridium botulinum — микроб, выделяющий смертельный токсин. Даёт розовый цвет колбасе. Взвешиваю точно по рецепту, пишу в Форму №3 фактический вес.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Где вы моете руки?</div>
+        <div class="qa-a">В шлюзе 14 при входе — с мылом + санитайзер. При смене задачи (фарш → специи) — снова мою. После туалета — мою + санитайзер. Прикоснулся к полу, мусору, лицу — мою.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что если нитрит оказался 250 ppm случайно?</div>
+        <div class="qa-a">Изолирую партию сразу. Сообщаю Борису. Не варим. Партия на «פסול». Corrective action — почему случилось, проверка весов, переобучение.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Куда вам нельзя?</div>
+        <div class="qa-a">Печка (комната 5) — это участок Ромы (он нееман кашрут, по Хабаду включение печи делает верующий). Вся чистая зона (7, 15, 40) — мама и папа. Если надо перейти — через улицу, раздевалка 41, шлюз 13.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Какой инвентарь какого цвета?</div>
+        <div class="qa-a">Красный — обвалка (3). Синий — специи (9). Никогда не переношу между комнатами. Цвет = адрес инструмента, ошибка = кросс-контаминация.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что было вчера вечером после смены?</div>
+        <div class="qa-a">Всё оборудование промыто пенным NL-20F (2–5%, 50–60°C, 10 мин). Смыл водой. Санитайзер Septocul 4000 (0,5%). Пол — Klorsept (200 ppm). Запись в Форму 4.1. Утром Борис проверил.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ========== МАМА ========== -->
+  <article id="mama" class="role-card zone-clean">
+    <div class="role-header">
+      <div>
+        <h2 class="role-name">Мама</h2>
+        <div class="role-role">Упаковщица чистой зоны · Нарезка, вакуум, этикетка, батч-код</div>
+      </div>
+      <span class="zone-badge clean">🟢 Чистая зона</span>
+    </div>
+
+    <div class="role-grid">
+      <div class="box info">
+        <h4>🚪 Мой вход</h4>
+        <p>С улицы → раздевалка <strong>41</strong> → санитарный шлюз <strong>13</strong> (чистой зоны)</p>
+      </div>
+      <div class="box can">
+        <h4>✅ Мои комнаты</h4>
+        <div class="rooms-list">6 (после печи) · 7 (упаковка) · 15 (вакуум) · 40 (готовое) · 10 (склад упаковки)</div>
+      </div>
+    </div>
+
+    <div class="box cant">
+      <h4>⛔ Куда НЕЛЬЗЯ — никогда</h4>
+      <p>Вся грязная зона: <strong>1, 2, 3, 4, 5, 9, 14, 42</strong>. Даже если Борис зовёт «помоги там» — нет. Моя чистота — защита продукта.</p>
+    </div>
+
+    <h3>✨ Главное правило (наизусть)</h3>
+    <div class="box warn">
+      <p style="margin: 0; font-size: 17px;"><strong>Мои руки никогда не касались сырого мяса этой партии.</strong> Я принимаю продукт <em>только после печи</em>. Если вышла на улицу — обратно через раздевалку, полная смена одежды.</p>
+    </div>
+
+    <h3>🛠 Что я делаю</h3>
+    <ol class="duty-list">
+      <li>Принимаю тележки из комнаты 6 (после печи, остывшее до +4°C)</li>
+      <li>Первичная упаковка в комнате 7</li>
+      <li>Нарезка + вакуум в комнате 15 (T° ≤23°C)</li>
+      <li>Клею этикетку с <strong>батч-кодом</strong> (например, 2026-112-A-01)</li>
+      <li>Складываю в картоны, перевожу в холодильник 40</li>
+      <li>Ежедневно проверяю T° холодильника 40 (должно быть ≤+4°C)</li>
+    </ol>
+
+    <h3>📄 Мои формы</h3>
+    <div class="forms-tags">
+      <span class="form-tag">№25 упаковка (время, партия, кол-во, герметичность)</span>
+      <span class="form-tag">Контроль T° холодильника 40</span>
+    </div>
+
+    <div class="deviation">
+      <h4>🚨 Что делать при отклонениях</h4>
+      <dl>
+        <dt>Упаковка негерметична (воздух внутри):</dt>
+        <dd>откладываю партию. Пишу Борису. Не отправляю.</dd>
+        <dt>T° холодильника 40 &gt;+4°C:</dt>
+        <dd>звоню Борису. Не выдаю продукт. Ждём, пока холодильник восстановится или перемещаем в запасной.</dd>
+        <dt>Увидела странный запах / цвет продукта:</dt>
+        <dd>не упаковываю. Отдельно. Зову Бориса. Лучше потерять партию, чем клиент заболеет.</dd>
+        <dt>Зашёл посторонний в чистую зону:</dt>
+        <dd>останавливаю работу. Зову Бориса. Никто не входит без переодевания.</dd>
+      </dl>
+    </div>
+
+    <div class="qa">
+      <h3>💼 Что меня спросит Бен и как отвечать</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">Что вы делаете?</div>
+        <div class="qa-a">Упаковываю готовый продукт. Нарезка, вакуум, этикетка, батч-код. Моя зона — комнаты 6, 7, 15, 40, 10.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Куда вам можно ходить, куда нельзя?</div>
+        <div class="qa-a">Можно: чистая зона 6, 7, 15, 40, 10 и раздевалка 41. Нельзя: вся грязная зона 1, 2, 3, 4, 5, 9, 14, 42. Мой шлюз — 13.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как защищаете продукт от бактерий?</div>
+        <div class="qa-a">Перчатки меняю при каждом переходе между задачами. Руки мою каждый час и при загрязнении. Стол и нож протираю санитайзером. Упаковка чистая, вакуум убирает воздух — без воздуха бактерии не живут.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Работаете ли с сырым мясом?</div>
+        <div class="qa-a">Нет, никогда. Только готовое, после печи. Сырьё — не мой участок.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что если увидите странный цвет или запах?</div>
+        <div class="qa-a">Не упаковываю. Откладываю отдельно. Зову Бориса. Лучше одна партия потеряна, чем клиент заболел.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Если упаковка повредилась?</div>
+        <div class="qa-a">В брак, запись в Форму №25. Если много подряд — зову Бориса, проверяем вакуумную машину.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Вы обучены HACCP?</div>
+        <div class="qa-a">Да, прошла 7-дневный курс. Знаю свой участок. Знаю, что мои руки = граница между чистым продуктом и заражением. Раз в год повторяю.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ========== ПАПА ========== -->
+  <article id="papa" class="role-card zone-clean">
+    <div class="role-header">
+      <div>
+        <h2 class="role-name">Папа</h2>
+        <div class="role-role">Упаковщик чистой зоны · Вакуум, маркировка, отгрузка</div>
+      </div>
+      <span class="zone-badge clean">🟢 Чистая зона</span>
+    </div>
+
+    <div class="role-grid">
+      <div class="box info">
+        <h4>🚪 Мой вход</h4>
+        <p>С улицы → раздевалка <strong>41</strong> → санитарный шлюз <strong>13</strong></p>
+      </div>
+      <div class="box can">
+        <h4>✅ Мои комнаты</h4>
+        <div class="rooms-list">6 · 7 · 15 · 40 · 10</div>
+      </div>
+    </div>
+
+    <div class="box cant">
+      <h4>⛔ Куда НЕЛЬЗЯ — никогда</h4>
+      <p>Вся грязная зона: 1, 2, 3, 4, 5, 9, 14, 42.</p>
+    </div>
+
+    <h3>🛠 Что я делаю</h3>
+    <ol class="duty-list">
+      <li>Помощник мамы в упаковке</li>
+      <li>Слежу за <strong>вакуумной машиной</strong> в комнате 15 — герметичность</li>
+      <li>Печать <strong>батч-кода и срока годности</strong> на каждой упаковке</li>
+      <li>Складывание в картонные коробки</li>
+      <li>Перенос готового в холодильник 40 (по принципу FEFO — первым истекает, первым уходит)</li>
+      <li>Отгрузка водителю с проверкой температуры фургона</li>
+    </ol>
+
+    <h3>📄 Мои формы</h3>
+    <div class="forms-tags">
+      <span class="form-tag">№25 упаковка</span>
+      <span class="form-tag">№14 отгрузка (T° фургона, накладная)</span>
+    </div>
+
+    <div class="deviation">
+      <h4>🚨 Что делать при отклонениях</h4>
+      <dl>
+        <dt>Вакуум не держит:</dt>
+        <dd>проверяю пакет (не порезан ли). Перепаковываю. Если машина — зову Бориса.</dd>
+        <dt>Батч-код или срок не печатается:</dt>
+        <dd>остановка упаковки. Зову Бориса. Без батч-кода продукт не уходит — это нарушение прослеживаемости.</dd>
+        <dt>Холодильник 40 переполнен, дверь не закрывается:</dt>
+        <dd>не запихиваю. Организую по FEFO. Зову Бориса для планирования отгрузки.</dd>
+        <dt>Водитель пришёл, но температура фургона &gt;+4°C:</dt>
+        <dd>не гружу. Жду, пока фургон охладится или вызываю другой.</dd>
+      </dl>
+    </div>
+
+    <div class="qa">
+      <h3>💼 Что меня спросит Бен и как отвечать</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">Что вы делаете?</div>
+        <div class="qa-a">Упаковка — вторая пара рук маме. Вакуум, маркировка батч-кода, коробки, отгрузка.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Зачем батч-код на упаковке?</div>
+        <div class="qa-a">Чтобы при жалобе клиента или отзыве (recall) мы за 2 часа нашли всю партию — где, когда варили, из какого сырья. Без батч-кода отзывать пришлось бы всё.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Куда вам можно, куда нельзя?</div>
+        <div class="qa-a">Можно: 6, 7, 15, 40, 10. Нельзя: вся грязная зона. Шлюз — 13.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как проверяете вакуумный пакет?</div>
+        <div class="qa-a">Визуально: плотно ли обтянут продукт, нет ли пузырей воздуха. Если есть — перепаковываем. Раз в смену делаем тест на 3–5 упаковках (давлю пальцем — не должно пропускать).</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как организовано в холодильнике 40?</div>
+        <div class="qa-a">По принципу <strong>FEFO</strong>: первым истекает — первым уходит. Новые партии в глубь, старые ближе к двери. Проверяем срок каждый день.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что если фургон водителя тёплый?</div>
+        <div class="qa-a">Не гружу. Пишу в Форму №14. Жду охлаждения фургона или вызываю другой. Продукт в холодильнике 40 ждёт.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Вы обучены HACCP?</div>
+        <div class="qa-a">Да, прошёл 7-дневный курс. Знаю свой участок. Понимаю, что маркировка партии — это безопасность всех клиентов.</div>
+      </div>
+    </div>
+  </article>
+
+  <div style="background: var(--info-100); border-radius: 14px; padding: 20px; margin: 32px 0;">
+    <h3 style="margin-top: 0; color: #0c4a6e;">📝 Как учить (рекомендация)</h3>
+    <ol>
+      <li><strong>Сегодня-завтра:</strong> каждый читает свою карточку, отмечает непонятные места</li>
+      <li><strong>Среда:</strong> Борис задаёт каждому 7 вопросов Бена. Где сбился — повтор.</li>
+      <li><strong>Четверг-пятница:</strong> вся команда проходит курс <a href="index.html">day1-7</a> для общей базы.</li>
+      <li><strong>Суббота:</strong> генеральная репетиция — Борис идёт по заводу как Бен, каждый отвечает на своём рабочем месте.</li>
+      <li><strong>Воскресенье:</strong> приходит Бен. Каждый отвечает спокойно, по карточке. Не знаешь — <em>«сейчас позову директора»</em>. Это лучше вранья.</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    <p>Файл: <code>role-cards.html</code> · Версия 1.1 · Обновлено 2026-04-20</p>
+    <p class="small">Рома = оператор печи (нееман кашрут, требование Хабад). Боря = технолог производства (обвалка/фарш/специи/нитрит).</p>
+  </div>
+</div>
+
+</body>
+</html>

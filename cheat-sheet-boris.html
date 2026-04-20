@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Памятка Бориса · Аудит SGS 26.04.2026</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .toc {
+    background: var(--paper); border-radius: 14px; padding: 20px 24px;
+    margin-bottom: 24px; border: 2px solid var(--meat-100);
+  }
+  .toc h3 { margin-top: 0; color: var(--meat-700); }
+  .toc ol { columns: 2; margin: 0; padding-left: 22px; }
+  .toc ol li { padding: 3px 0; }
+  .toc a { color: var(--ink-900); text-decoration: none; font-weight: 500; }
+  .toc a:hover { color: var(--meat-700); text-decoration: underline; }
+
+  .section {
+    background: var(--paper); border-radius: 18px; padding: 28px 32px;
+    margin: 28px 0; box-shadow: 0 4px 20px rgba(0,0,0,.05);
+    scroll-margin-top: 20px;
+  }
+  .section h2 { color: var(--meat-700); margin-top: 0; border-bottom: 3px solid var(--warm-300); padding-bottom: 10px; }
+
+  .dashboard-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin: 16px 0;
+  }
+  .dash-tile {
+    background: var(--cream); border-left: 5px solid var(--meat-600);
+    padding: 14px 16px; border-radius: 8px;
+  }
+  .dash-tile .val { font-size: 20px; font-weight: 800; color: var(--meat-700); line-height: 1.1; }
+  .dash-tile .lbl { font-size: 12px; color: var(--ink-500); margin-top: 4px; font-weight: 500; }
+  .dash-tile .rm { font-size: 11px; color: var(--ink-500); font-family: ui-monospace, monospace; }
+
+  .principle-row {
+    display: grid; grid-template-columns: 60px 1fr; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+  }
+  .principle-row:last-child { border-bottom: none; }
+  .principle-row .num {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--meat-600); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px;
+  }
+  .principle-row h4 { margin: 0 0 6px; }
+  .principle-row p { margin: 0 0 6px; }
+  .principle-row .my { background: var(--warm-100); padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+  .principle-row .my::before { content: "📍 У меня: "; font-weight: 700; color: var(--warm-700); }
+
+  .walk-room {
+    display: grid; grid-template-columns: 80px 1fr; gap: 16px;
+    padding: 14px 0; border-bottom: 1px dashed var(--line);
+  }
+  .walk-room .rnum {
+    background: var(--meat-600); color: white;
+    font-family: ui-monospace, monospace; font-size: 15px; font-weight: 800;
+    padding: 6px 10px; border-radius: 6px; text-align: center; height: fit-content;
+  }
+  .walk-room .say {
+    background: var(--info-100); padding: 10px 14px; border-radius: 8px;
+    border-left: 3px solid var(--info);
+    font-style: italic; color: #0c4a6e;
+  }
+  .walk-room .say::before { content: "🗣 Я говорю Бену: "; font-weight: 700; font-style: normal; color: var(--info); }
+
+  .qa-block {
+    background: var(--cream); border-radius: 14px; padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .qa-block h3 { color: var(--meat-800); margin-top: 0; }
+  .qa-item {
+    background: white; border-radius: 10px; padding: 14px 18px;
+    margin: 12px 0; border-left: 4px solid var(--meat-500);
+  }
+  .qa-q { font-weight: 700; margin-bottom: 8px; }
+  .qa-q::before { content: "❓ "; }
+  .qa-a { font-size: 14.5px; line-height: 1.55; }
+  .qa-a strong { color: var(--meat-700); }
+
+  .forms-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  .forms-table th { background: var(--meat-100); text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--meat-600); }
+  .forms-table td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .forms-table td:first-child { font-family: ui-monospace, monospace; font-weight: 700; color: var(--meat-700); }
+
+  .deviation-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .deviation-table th { background: var(--warm-200); text-align: left; padding: 10px 12px; }
+  .deviation-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+  .glossary { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .glossary th { background: var(--info-100); text-align: left; padding: 10px 12px; }
+  .glossary td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .heb { font-family: 'Heebo', sans-serif; direction: rtl; unicode-bidi: isolate; font-weight: 600; }
+
+  .checklist {
+    list-style: none; padding-left: 0;
+  }
+  .checklist li {
+    padding: 8px 8px 8px 34px; position: relative;
+    border-bottom: 1px dashed var(--line);
+  }
+  .checklist li::before {
+    content: "☐"; position: absolute; left: 8px; top: 6px;
+    font-size: 20px; color: var(--meat-600);
+  }
+
+  .callout-danger {
+    background: var(--danger-100); border-left: 6px solid var(--danger);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+  }
+  .callout-danger strong { color: #7f1d1d; }
+
+  .callout-ok {
+    background: var(--success-100); border-left: 6px solid var(--success);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+  }
+
+  @media print {
+    .toc { page-break-after: always; }
+    .section { page-break-inside: avoid; break-inside: avoid; box-shadow: none; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>📋 Памятка Бориса</h1>
+  <p class="subtitle">Аудит SGS · Бен · воскресенье <strong>26.04.2026</strong> · Initial certification HACCP</p>
+</header>
+
+<div class="container">
+
+  <div class="callout-danger">
+    <strong>Главное правило аудита:</strong> если не знаю ответ — <em>«Сейчас уточню и вернусь к этому вопросу»</em>. Никогда не выдумывать. Бен видит выдумку сразу.
+  </div>
+
+  <div class="toc">
+    <h3>📑 Содержание</h3>
+    <ol>
+      <li><a href="#dashboard">Dashboard цифр — наизусть</a></li>
+      <li><a href="#principles">7 принципов HACCP</a></li>
+      <li><a href="#team">Команда и контакты</a></li>
+      <li><a href="#walk">Walk-through с Беном (комната за комнатой)</a></li>
+      <li><a href="#ccp">CCP / CP / PRP — полная сводка</a></li>
+      <li><a href="#forms">Формы: что где пишем</a></li>
+      <li><a href="#deviation">При отклонении (deviation)</a></li>
+      <li><a href="#recall">Recall: I / II / III классы</a></li>
+      <li><a href="#glossary">Иврит-глоссарий</a></li>
+      <li><a href="#qa">💬 50 вопросов Бена с ответами</a></li>
+      <li><a href="#checklist">Чек-лист готовности к субботе</a></li>
+    </ol>
+  </div>
+
+  <!-- ========== 1. DASHBOARD ========== -->
+  <section id="dashboard" class="section">
+    <h2>1. Dashboard цифр — это я знаю наизусть</h2>
+    <p>Если Бен спросит «какая температура X?» — отвечаю моментально, без пауз.</p>
+
+    <h3>🔥 Критические точки</h3>
+    <div class="dashboard-grid">
+      <div class="dash-tile"><div class="val">≥ 74 °C</div><div class="lbl">CCP1 — центр продукта</div><div class="rm">комн. 5 · Fessmann</div></div>
+      <div class="dash-tile"><div class="val">≥ 15 сек</div><div class="lbl">удержание при 74 °C</div><div class="rm">CCP1</div></div>
+      <div class="dash-tile"><div class="val">≤ 0,85</div><div class="lbl">CCP2 — Aw сушки</div><div class="rm">комн. 5 · ИК</div></div>
+      <div class="dash-tile"><div class="val">120–200 ppm</div><div class="lbl">CP1 — нитрит NaNO₂</div><div class="rm">комн. 9 · весы</div></div>
+    </div>
+
+    <h3>🌡 Температуры по процессу</h3>
+    <div class="dashboard-grid">
+      <div class="dash-tile"><div class="val">≤ +5 °C</div><div class="lbl">охлаждённое сырьё</div><div class="rm">приёмка 14</div></div>
+      <div class="dash-tile"><div class="val">≤ −12 °C</div><div class="lbl">замороженное (норма)</div><div class="rm">приёмка 14</div></div>
+      <div class="dash-tile"><div class="val">−18 °C</div><div class="lbl">морозильник сырья</div><div class="rm">1+43 · наша политика</div></div>
+      <div class="dash-tile"><div class="val">+4 °C</div><div class="lbl">разморозка — центр</div><div class="rm">комн. 2</div></div>
+      <div class="dash-tile"><div class="val">0–10 °C</div><div class="lbl">камера разморозки</div><div class="rm">комн. 2</div></div>
+      <div class="dash-tile"><div class="val">≤ 20 °C</div><div class="lbl">комната обвалки</div><div class="rm">комн. 3</div></div>
+      <div class="dash-tile"><div class="val">≤ 10 °C</div><div class="lbl">T° фарша</div><div class="rm">комн. 4</div></div>
+      <div class="dash-tile"><div class="val">0–4 °C</div><div class="lbl">холодильники процесса</div><div class="rm">42 и 6</div></div>
+      <div class="dash-tile"><div class="val">≤ +4 °C</div><div class="lbl">холодильник готового</div><div class="rm">комн. 40</div></div>
+      <div class="dash-tile"><div class="val">≤ 23 °C</div><div class="lbl">упаковка / нарезка</div><div class="rm">комн. 7, 15</div></div>
+    </div>
+
+    <h3>⏱ Времена и пределы</h3>
+    <div class="dashboard-grid">
+      <div class="dash-tile"><div class="val">≥ 12 ч</div><div class="lbl">тамблер, выдержка</div><div class="rm">комн. 4</div></div>
+      <div class="dash-tile"><div class="val">≤ 6,5 ч</div><div class="lbl">охлаждение 60→10°C</div><div class="rm">FSIS App. B</div></div>
+      <div class="dash-tile"><div class="val">3 года</div><div class="lbl">срок хранения форм</div><div class="rm">архив HACCP</div></div>
+      <div class="dash-tile"><div class="val">≤ 2 ч</div><div class="lbl">найти все формы партии</div><div class="rm">при recall</div></div>
+    </div>
+
+    <h3>👥 Команда</h3>
+    <div class="dashboard-grid">
+      <div class="dash-tile"><div class="val">5 чел</div><div class="lbl">на смену</div></div>
+      <div class="dash-tile"><div class="val">Я</div><div class="lbl">глава HACCP + QA</div></div>
+      <div class="dash-tile"><div class="val">Пётр</div><div class="lbl">мой зам</div></div>
+      <div class="dash-tile"><div class="val">Рома</div><div class="lbl">печь · нееман кашрут</div></div>
+      <div class="dash-tile"><div class="val">Боря</div><div class="lbl">технолог / произв.</div></div>
+      <div class="dash-tile"><div class="val">Мама+Папа</div><div class="lbl">упаковка, чистая</div></div>
+    </div>
+  </section>
+
+  <!-- ========== 2. 7 ПРИНЦИПОВ ========== -->
+  <section id="principles" class="section">
+    <h2>2. 7 принципов HACCP — с моими примерами</h2>
+    <p>Это Codex Alimentarius, фундамент. Бен спросит — должен ответить по всем семи.</p>
+
+    <div class="principle-row">
+      <div class="num">1</div>
+      <div>
+        <h4>Анализ опасностей (Hazard analysis · ניתוח סיכונים)</h4>
+        <p>Нахожу все возможные риски — биологические (патогены), химические (нитрит, аллергены), физические (осколки, металл), аллергенные.</p>
+        <div class="my">Сакар сиканим (סקר סיכונים) составлен Шломи Софером <strong>22.01.2026</strong>. Главный риск — Listeria в пост-термо зоне.</div>
+      </div>
+    </div>
+
+    <div class="principle-row">
+      <div class="num">2</div>
+      <div>
+        <h4>Определение критических точек (CCP · נקודות פיקוח קריטיות)</h4>
+        <p>Через дерево решений — определяю, где можно убить опасность и это единственный шанс.</p>
+        <div class="my"><strong>CCP1</strong> — варка 74°C (комн. 5). <strong>CCP2</strong> — сушка Aw ≤0.85 (комн. 5). <strong>CP1</strong> — нитрит 120–200 ppm (комн. 9).</div>
+      </div>
+    </div>
+
+    <div class="principle-row">
+      <div class="num">3</div>
+      <div>
+        <h4>Критические пределы (Critical limits · גבולות קריטיים)</h4>
+        <p>Точные цифры, за которыми продукт опасен. Основаны на науке (FSIS, FDA, Codex).</p>
+        <div class="my">74°C — FSIS Cooking Guideline 2021. Aw 0.85 — FSIS Jerky Guideline 2014. Нитрит 200 ppm — закон Израиля (תוספי מזון 2001).</div>
+      </div>
+    </div>
+
+    <div class="principle-row">
+      <div class="num">4</div>
+      <div>
+        <h4>Мониторинг (Monitoring · ניטור)</h4>
+        <p>Измеряю параметры в реальном времени, записываю в форму. Если не записано — не сделано.</p>
+        <div class="my">Форма <strong>№3</strong> (batch record) — по каждой партии Рома пишет T°, время, удержание, Aw, нитрит. Подписываю я.</div>
+      </div>
+    </div>
+
+    <div class="principle-row">
+      <div class="num">5</div>
+      <div>
+        <h4>Корректирующие действия (Corrective actions · פעולות מתקנות)</h4>
+        <p>Если предел нарушен — заранее известный план: что делаем с продуктом, что с процессом.</p>
+        <div class="my">T° &lt;74°C → продлить варку. Если невозможно → партия <strong>«פסול»</strong>, уничтожение. Запись в Журнал отклонений.</div>
+      </div>
+    </div>
+
+    <div class="principle-row">
+      <div class="num">6</div>
+      <div>
+        <h4>Верификация (Verification · אימות)</h4>
+        <p>Проверяю, что система работает: аудит, калибровки, лабораторные анализы, пересмотр плана.</p>
+        <div class="my">Калибровка термометра раз в неделю. Смывы Listeria еженедельно. Шломи Софер ревью remote (видео). Ветврач еженедельно. Пересмотр HACCP раз в год.</div>
+      </div>
+    </div>
+
+    <div class="principle-row">
+      <div class="num">7</div>
+      <div>
+        <h4>Документация (Record keeping · תיעוד)</h4>
+        <p>Всё записано. Хранится. По батч-коду находим за 2 часа.</p>
+        <div class="my">Batch record №3 + формы №1, №6, №7, №9, №14, №25. Хранение <strong>3 года</strong>. Архив в офисе возле комнаты 40.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. КОМАНДА ========== -->
+  <section id="team" class="section">
+    <h2>3. Команда HACCP и контакты</h2>
+    <table class="forms-table">
+      <thead><tr><th>Роль</th><th>Имя</th><th>Телефон</th><th>Что делает</th></tr></thead>
+      <tbody>
+        <tr><td>Владелец</td><td>Михаэль Куперман</td><td>—</td><td>Общее руководство, ресурсы</td></tr>
+        <tr><td>Глава HACCP + QA</td><td><strong>Борис Куперман</strong></td><td>053-430-5007</td><td>Вся документация, решения, команда</td></tr>
+        <tr><td>Нач. производства + зам</td><td>Пётр Куперман</td><td>—</td><td>Мой зам, corrective actions, аудит записей</td></tr>
+        <tr><td>Оператор печей</td><td>Рома</td><td>—</td><td>CCP1 + CCP2. <strong>Нееман кашрут</strong>, Хабад</td></tr>
+        <tr><td>Технолог</td><td>Боря</td><td>—</td><td>Обвалка, фарш, тамблер, CP1 нитрит</td></tr>
+        <tr><td>Упаковка (чистая зона)</td><td>Мама + Папа</td><td>—</td><td>Нарезка, вакуум, маркировка, отгрузка</td></tr>
+        <tr><td>Внешний QA-консультант</td><td>Шломи Софер (фирма Мавов)</td><td>050-563-9677</td><td>Ревью remote (видео), validations</td></tr>
+        <tr><td>Ветврач (еженедельно)</td><td>[имя уточнить]</td><td>—</td><td>Визиты на завод</td></tr>
+        <tr><td>Ветврач (по сертификатам)</td><td>д-р Йогев Кауфман</td><td>050-624-2859</td><td>Документы сырья</td></tr>
+        <tr><td>Инженер округа</td><td>Илана Гойхман</td><td>050-624-3648</td><td>—</td></tr>
+        <tr><td>Машгиах Хабад</td><td>[оформляется]</td><td>—</td><td>Надзор кашрута</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-danger">
+      Заседание команды HACCP — <strong>минимум 1 раз в год</strong>, протоколы в папке HACCP. На аудите Бен может попросить последний протокол.
+    </div>
+  </section>
+
+  <!-- ========== 4. WALK-THROUGH ========== -->
+  <section id="walk" class="section">
+    <h2>4. Walk-through с Беном — комната за комнатой</h2>
+    <p>Бен пойдёт по заводу. В каждой комнате — чёткий короткий ответ. <strong>Не импровизируем.</strong></p>
+
+    <div class="walk-room">
+      <div class="rnum">14</div>
+      <div>
+        <h4>Санитарный шлюз грязной зоны + приёмка</h4>
+        <div class="say">«Здесь грузовик сырья подъезжает к пандусу. Я или мой зам проверяем: температуру фургона, ветсертификат, печать кашрута, целостность упаковки, сверку накладной с заказом. Записываем в Форму №1. Если хоть одно не сходится — партия не принята.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">1+43</div>
+      <div>
+        <h4>Холодильник сырья</h4>
+        <div class="say">«Морозильник −18°C для замороженной говядины. Логгер с SMS — я получаю сразу, если T° поднимается. Приёмка ≤−12°C (стандарт Израиля), но внутренняя политика — в камере держать −18°C, за 30 минут с приёмки.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">2</div>
+      <div>
+        <h4>Разморозка</h4>
+        <div class="say">«Камера 0–10°C. Продукт размораживается до центра ≤+4°C. Форма №7 — время начала, конечная T° в центре. Если выходные — размораживаю в четверг, чтобы успело.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">3</div>
+      <div>
+        <h4>Обвалка (קצביה)</h4>
+        <div class="say">«Температура комнаты ≤20°C — холодная, чтобы мясо не грелось. Красный инвентарь — это сигнал: из 3 ничего не выносим в другие комнаты. Оператор — Боря.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">4</div>
+      <div>
+        <h4>Холодная обработка, фарш, тамблер</h4>
+        <div class="say">«Здесь помол, смешивание, тамблер. T° продукта ≤10°C. Специи и нитрит поступают из 9 взвешенными. Тамблер минимум 12 часов для впитывания. Формы №3, №4.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">9</div>
+      <div>
+        <h4>Взвешивание специй и нитрита — <strong>CP1</strong></h4>
+        <div class="say">«Здесь мы взвешиваем нитрит. Критический параметр — 120–200 ppm в готовом продукте. Ниже — нет защиты от ботулизма. Выше — нарушение закона. Отдельные маленькие весы для грамма. Взвешиваем в пакетах — ничего не рассыпается. Боря работает здесь, я проверяю.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">42</div>
+      <div>
+        <h4>Холодильник ДО печки</h4>
+        <div class="say">«0–4°C. Тележки с фаршем в оболочке ждут печь. Форма №3 — время в и время из холодильника.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">5</div>
+      <div>
+        <h4>Печи — <strong>CCP1 + CCP2</strong></h4>
+        <div class="say">«Три печи: Fessmann для варки и копчения, вторая меньше — только варка, китайская ИК — сушка. Оператор — Рома, <strong>нееман кашрут</strong> (по Хабаду). CCP1: температура в центре продукта ≥74°C с удержанием ≥15 секунд. Рома измеряет термометром-иглой минимум в 3 точках партии. CCP2: Aw ≤0.85 для сушёных. Прибор Aw в заказе — пока сушёные не производим. Всё пишется в Форму №3.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">6</div>
+      <div>
+        <h4>Холодильник ПОСЛЕ печки — <strong>граница зон</strong></h4>
+        <div class="say">«0–4°C. Тележка из печи заезжает через обработку колёс. Продукт остывает по графику FSIS Appendix B — от 60°C до +10°C за ≤6,5 часов. Это критическая зона защиты от Listeria. В 6 заходит только чистая зона (мама и папа через шлюз 13).»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">13</div>
+      <div>
+        <h4>Санитарный шлюз чистой зоны</h4>
+        <div class="say">«Сюда заходят только упаковщики — мама и папа. Чтобы физически разделить грязную и чистую зоны. Они никогда не встречаются с производственными. Это основная защита от кросс-контаминации листерией.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">7</div>
+      <div>
+        <h4>Упаковка первичная</h4>
+        <div class="say">«Продукт из 6 переходит сюда. Первичная упаковка. Форма №25.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">15</div>
+      <div>
+        <h4>Нарезка + вакуум</h4>
+        <div class="say">«T° комнаты ≤23°C. Вакуумная машина, этикетка с батч-кодом. Папа следит за герметичностью упаковки. Металлодетектор — пока не установлен, работаем без него, риск принят письменно.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">40</div>
+      <div>
+        <h4>Холодильник готовой продукции</h4>
+        <div class="say">«≤+4°C. Логгер с SMS. Организация по FEFO (первым истекает — первым уходит). Отсюда отгрузка. Выход товара через дверь между 16 (офис) и 9 (специи) — чтобы не пересекать грязную зону.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">11, 12</div>
+      <div>
+        <h4>Мойка и сушка оборудования</h4>
+        <div class="say">«Химикаты от Shachar Chemicals (Ariel). NL-20F пенный детергент, Septocul 4000 санитайзер для чистой зоны, Klorsept хлор для полов грязной зоны и стоков. Конец каждой смены. Форма 4.1 и 4.2.»</div>
+      </div>
+    </div>
+
+    <div class="walk-room">
+      <div class="rnum">41</div>
+      <div>
+        <h4>Раздевалка (единая для всех)</h4>
+        <div class="say">«С улицы все пятеро заходят сюда, потом разветвляются: производственники (я, Рома, Боря) в шлюз 14, упаковщики (мама, папа) в шлюз 13. Внутри завода между зонами перейти нельзя — только через улицу.»</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. CCP/CP/PRP ========== -->
+  <section id="ccp" class="section">
+    <h2>5. CCP / CP / PRP — полная сводка</h2>
+
+    <h3>🔴 CCP1 · варка</h3>
+    <table class="forms-table">
+      <tr><td>Что</td><td>Термическая обработка в печи Fessmann, комната 5</td></tr>
+      <tr><td>Критический предел</td><td>T° в центре продукта <strong>≥ 74 °C</strong>, удержание <strong>≥ 15 секунд</strong></td></tr>
+      <tr><td>Обоснование</td><td>FSIS Cooking Guideline 2021 — убивает Salmonella, E. coli, Listeria</td></tr>
+      <tr><td>Кто измеряет</td><td>Рома — термометром-иглой в центре самой толстой сосиски, ≥3 точки</td></tr>
+      <tr><td>Форма</td><td>№3 (batch record)</td></tr>
+      <tr><td>При отклонении</td><td>Продлить варку. Если невозможно — партия «פסול», уничтожение</td></tr>
+      <tr><td>Верификация</td><td>Калибровка термометра с мастер-термометром — еженедельно</td></tr>
+    </table>
+
+    <h3>🔴 CCP2 · сушка</h3>
+    <table class="forms-table">
+      <tr><td>Что</td><td>Инфракрасная сушка для сырокопчёных / сыровяленых, ИК-печь в комнате 5</td></tr>
+      <tr><td>Критический предел</td><td>Aw <strong>≤ 0,85</strong> в продукте</td></tr>
+      <tr><td>Обоснование</td><td>FSIS Jerky Guideline 2014 — при Aw ≤0.85 плесень и бактерии не растут</td></tr>
+      <tr><td>Статус</td><td>Aw-прибор в заказе (китайский двухголовочный). До прибытия сушёные SKU <strong>не производим</strong></td></tr>
+      <tr><td>Форма</td><td>№3</td></tr>
+      <tr><td>При отклонении</td><td>Продлить сушку +2ч. Если снова — в «בהמתנה», лабораторный Aw</td></tr>
+    </table>
+
+    <h3>🟡 CP1 · нитрит</h3>
+    <table class="forms-table">
+      <tr><td>Что</td><td>Взвешивание NaNO₂ для посолочной смеси, комната 9</td></tr>
+      <tr><td>Критический предел</td><td><strong>120–200 ppm</strong> в готовом продукте</td></tr>
+      <tr><td>Обоснование</td><td>Блокирует Clostridium botulinum. Закон Израиля 2001 — макс 200 ppm</td></tr>
+      <tr><td>Кто взвешивает</td><td>Боря — маленькие весы для грамма, в пакетах</td></tr>
+      <tr><td>Форма</td><td>№3 (раздел взвешивания)</td></tr>
+      <tr><td>При отклонении</td><td>Изоляция партии, пересчёт, проверка весов</td></tr>
+    </table>
+
+    <h3>🟢 PRP (предварительные программы)</h3>
+    <table class="forms-table">
+      <thead><tr><th>№</th><th>Программа</th><th>Что делает</th></tr></thead>
+      <tbody>
+        <tr><td>PRP-2</td><td>Несоответствующий продукт + recall</td><td>Сегрегация, классификация, corrective actions</td></tr>
+        <tr><td>PRP-3</td><td>Уборка и санитация</td><td>Химикаты, графики, формы 4.1/4.2</td></tr>
+        <tr><td>PRP-4</td><td>Дератизация/дезинсекция</td><td>Внешний подрядчик, периодичность</td></tr>
+        <tr><td>PRP-5</td><td>Личная гигиена</td><td>Медсправки, СИЗ, мытьё рук</td></tr>
+        <tr><td>PRP-6</td><td>Обслуживание оборудования</td><td>Food-grade смазки, запчасти</td></tr>
+        <tr><td>PRP-8</td><td>Приём гостей</td><td>Декларация здоровья, сопровождение</td></tr>
+        <tr><td>PRP-9</td><td>Калибровки</td><td>Термометры, весы, Aw</td></tr>
+        <tr><td>PRP-10</td><td>Лаборатория</td><td>Внешняя — 2 (основная + резервная)</td></tr>
+        <tr><td>PRP-13</td><td>Обслуживание зданий</td><td>Стены, полы, потолки</td></tr>
+        <tr><td>PRP-14</td><td>Прослеживаемость</td><td>Батч-коды, find в 2 часа</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== 6. ФОРМЫ ========== -->
+  <section id="forms" class="section">
+    <h2>6. Основные формы — что где пишем</h2>
+    <table class="forms-table">
+      <thead><tr><th>№</th><th>Название</th><th>Кто заполняет</th><th>Когда</th></tr></thead>
+      <tbody>
+        <tr><td>№1</td><td>Приёмка сырья (קבלת סחורה)</td><td>Борис</td><td>Каждая партия сырья</td></tr>
+        <tr><td>№3</td><td><strong>Batch record</strong> — главная форма. CCP1, CCP2, CP1, тамблер, упаковка</td><td>Рома + Боря + Борис (подпись)</td><td>Каждая партия продукта</td></tr>
+        <tr><td>№6</td><td>Сводка печи (вспомогательная)</td><td>Рома</td><td>Ежедневно</td></tr>
+        <tr><td>№7</td><td>Разморозка</td><td>Боря</td><td>При разморозке</td></tr>
+        <tr><td>№9</td><td>Калибровки (термометров, весов)</td><td>Борис</td><td>Еженедельно / по графику</td></tr>
+        <tr><td>№14</td><td>Отгрузка</td><td>Папа / Борис</td><td>При погрузке фургона</td></tr>
+        <tr><td>№25</td><td>Упаковка (герметичность, маркировка)</td><td>Мама / Папа</td><td>Каждая партия</td></tr>
+        <tr><td>4.1</td><td>Санитация общая (ежедневная)</td><td>Мастер смены</td><td>Конец каждой смены</td></tr>
+        <tr><td>4.2</td><td>Санитация углублённая (еженедельная)</td><td>Борис</td><td>Раз в неделю</td></tr>
+        <tr><td>—</td><td>Журнал отклонений</td><td>Борис</td><td>При любом отклонении CCP/CP</td></tr>
+        <tr><td>—</td><td>Журнал визитов инспекторов</td><td>Борис</td><td>Каждый визит Минздрава/ветврача/машгиаха</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Батч-код формат:</strong> <code>YYYY-DDD-SHIFT-LINE</code>, например <code>2026-116-A-01</code> = 26 апреля 2026, смена A, линия 1.</p>
+    <p><strong>Срок хранения:</strong> 3 года после даты выпуска (мы решили дольше минимума 12 мес для работы с сетями в будущем).</p>
+  </section>
+
+  <!-- ========== 7. ОТКЛОНЕНИЯ ========== -->
+  <section id="deviation" class="section">
+    <h2>7. Что делать при отклонении (deviation)</h2>
+    <p>Любое отклонение фиксируется в <strong>Журнале отклонений</strong> и Форме №3 с пометкой corrective action.</p>
+    <table class="deviation-table">
+      <thead><tr><th>Что случилось</th><th>Немедленное действие</th><th>Corrective action</th></tr></thead>
+      <tbody>
+        <tr><td>CCP1: T° центра &lt;74°C в конце варки</td><td>Продлеваю варку. Измеряю снова.</td><td>Если не достигается — партия «פסול», уничтожение. Проверка печи.</td></tr>
+        <tr><td>CCP2: Aw &gt;0.85</td><td>Продлеваю сушку +2ч.</td><td>Повторный замер. Если снова — «בהמתנה», лаборатория.</td></tr>
+        <tr><td>CP1: нитрит &gt;200 ppm</td><td>Изоляция партии.</td><td>Не варим. На «פסול». Пересчёт, проверка весов.</td></tr>
+        <tr><td>CP1: нитрит &lt;120 ppm</td><td>Изоляция партии.</td><td>Можно варить с пересчётом или на «פסול» — решаю я.</td></tr>
+        <tr><td>Холодильник 40 &gt;+4°C</td><td>Не выдаю продукт. Звоню технику.</td><td>Проба в лабораторию. Если Т° &gt;+4°C &gt;2 ч — утилизация партии.</td></tr>
+        <tr><td>Холодильник −18°C &gt;−12°C</td><td>Проверить логгер (SMS). Температура фургона при приёмке.</td><td>Если мясо разморозилось — не замораживать повторно, на «פסול».</td></tr>
+        <tr><td>Сырьё пришло с повреждённой упаковкой</td><td>Не принимаю. Возврат поставщику.</td><td>Оценить партию — если ≥3 случая, аудит поставщика.</td></tr>
+        <tr><td>Работник не прошёл медсправку</td><td>Отстранение от работы.</td><td>Обновление справки. Возврат к работе по письменному разрешению.</td></tr>
+        <tr><td>Разбитая лампа / стекло</td><td>Остановка участка. По shatter register — где ещё такие же.</td><td>Партия, которая была под местом разбития — под подозрение.</td></tr>
+        <tr><td>Смывы Listeria положительные в чистой зоне</td><td>Уборка дважды с Klorsept 200 ppm. Повторный смыв.</td><td>Если снова — полный shutdown 6/7/15/40, генеральная уборка, анализ источника.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== 8. RECALL ========== -->
+  <section id="recall" class="section">
+    <h2>8. Recall — отзыв продукции</h2>
+    <p>Процедура в PRP-2. По батч-коду за <strong>2 часа</strong> нахожу всех клиентов партии.</p>
+
+    <h3>Классификация (FDA-style)</h3>
+    <table class="forms-table">
+      <thead><tr><th>Класс</th><th>Что</th><th>Пример</th><th>Действия</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Class I</strong></td><td>Угроза здоровью</td><td>Listeria, Salmonella подтверждена</td><td>СМИ, СМС клиентам, Минздрав в течение 24ч, всё с полок</td></tr>
+        <tr><td><strong>Class II</strong></td><td>Возможный вред</td><td>Этикетка не указала аллерген</td><td>Обзвон клиентов, Минздрав уведомить, замена</td></tr>
+        <tr><td><strong>Class III</strong></td><td>Косметика</td><td>Упаковка помята, неправильная дата</td><td>Замена при следующей поставке</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Mock recall</h3>
+    <p><strong>Раз в год</strong> — тренировочный отзыв на сухую. Беру одну партию, замеряю: за сколько часов я соберу всю информацию? Цель — ≤2 часа. Результат — в папке HACCP.</p>
+
+    <h3>Контакты для recall</h3>
+    <ul>
+      <li>Минздрав региона — [заполнить]</li>
+      <li>Ветврач — д-р Йогев Кауфман</li>
+      <li>Шломи Софер — QA-консультант</li>
+      <li>Клиенты — база контактов в CRM</li>
+    </ul>
+  </section>
+
+  <!-- ========== 9. ГЛОССАРИЙ ========== -->
+  <section id="glossary" class="section">
+    <h2>9. Иврит-глоссарий</h2>
+    <table class="glossary">
+      <thead><tr><th>Русский / англ.</th><th>Иврит</th><th>Значение</th></tr></thead>
+      <tbody>
+        <tr><td>HACCP</td><td class="heb">הסקפ</td><td>Система предупреждения опасностей</td></tr>
+        <tr><td>CCP</td><td class="heb">נקודת פיקוח קריטית (נ.פ.ק.)</td><td>Критическая контрольная точка</td></tr>
+        <tr><td>CP</td><td class="heb">נקודת בקרה</td><td>Точка контроля, важная но не критическая</td></tr>
+        <tr><td>PRP</td><td class="heb">תוכניות מוקדם־תנאי</td><td>Предварительные программы</td></tr>
+        <tr><td>Sakar sikanim</td><td class="heb">סקר סיכונים</td><td>Анализ опасностей (принцип 1)</td></tr>
+        <tr><td>Пасуль (брак)</td><td class="heb">פסול</td><td>Непригодно, на уничтожение. Красная метка.</td></tr>
+        <tr><td>Б-хамтана (в ожидании)</td><td class="heb">בהמתנה</td><td>Задержано для расследования. Жёлтая метка.</td></tr>
+        <tr><td>Мисмах мевукар</td><td class="heb">מסמך מבוקר</td><td>Документ под контролем (штамп красный)</td></tr>
+        <tr><td>Нееман кашрут</td><td class="heb">נאמן כשרות</td><td>Верующий, уполномоченный раввином. У нас — Рома.</td></tr>
+        <tr><td>Машгиах</td><td class="heb">משגיח כשרות</td><td>Кашрутный надзиратель</td></tr>
+        <tr><td>Пеулот метканот</td><td class="heb">פעולות מתקנות</td><td>Корректирующие действия</td></tr>
+        <tr><td>Калибровка</td><td class="heb">כיול</td><td>Принцип 6. PRP-9.</td></tr>
+        <tr><td>Nohal</td><td class="heb">נוהל</td><td>Процедура, SOP</td></tr>
+        <tr><td>Хуя-авода</td><td class="heb">הוראת עבודה</td><td>Рабочая инструкция</td></tr>
+        <tr><td>Кацвия</td><td class="heb">קצביה</td><td>Обвалка (комната 3)</td></tr>
+        <tr><td>Afshara</td><td class="heb">הפשרה</td><td>Разморозка (комната 2)</td></tr>
+        <tr><td>Испеция</td><td class="heb">מפרט מוצר</td><td>Спецификация продукта</td></tr>
+        <tr><td>Тамблер</td><td class="heb">טמבלר</td><td>Массажёр для посолочной выдержки</td></tr>
+        <tr><td>Этеке</td><td class="heb">תו תקן</td><td>Штамп стандарта</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== 10. 50 ВОПРОСОВ БЕНА ========== -->
+  <section id="qa" class="section">
+    <h2>10. 💬 50 вопросов Бена — с готовыми ответами</h2>
+
+    <!-- БЛОК А -->
+    <div class="qa-block">
+      <h3>Блок А · Общая теория HACCP (1–10)</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">1. Что такое HACCP?</div>
+        <div class="qa-a">Система предупреждения опасностей в пищевой безопасности. <strong>7 принципов</strong> по Codex Alimentarius. Цель — не тестировать готовый продукт, а поставить контроль там, где может произойти опасность.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">2. Перечислите 7 принципов.</div>
+        <div class="qa-a">1) Анализ опасностей, 2) Определение CCP, 3) Критические пределы, 4) Мониторинг, 5) Корректирующие действия, 6) Верификация, 7) Документация.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">3. Что такое CCP?</div>
+        <div class="qa-a">Critical Control Point — <strong>критическая контрольная точка</strong>. Место в процессе, где можно убить опасность, и это единственный шанс. Если упустим — продукт опасен, и исправить нельзя.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">4. Что такое CP?</div>
+        <div class="qa-a">Control Point — точка контроля. Важная, но не единственная. Если там ошибка — можно выловить дальше. У меня CP1 — нитрит (комн. 9).</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">5. Что такое PRP?</div>
+        <div class="qa-a">Prerequisite Programs — <strong>предварительные программы</strong>. Базовая гигиена, санитация, обучение, пест-контроль. Это фундамент, без которого CCP не работает.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">6. Чем CCP отличается от CP?</div>
+        <div class="qa-a">CCP — последний шанс. Если 74°C не достигнуто — продукт опасен, никакая стадия позже не спасёт. CP — важный параметр, но его можно подправить или перепроверить дальше. Пример: нитрит ниже 120 ppm — проверю, скорректирую, партия не обязательно уничтожена.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">7. Что такое critical limit?</div>
+        <div class="qa-a">Критический предел — точная цифра, за которой продукт опасен. У меня три: <strong>74°C / 15 сек</strong>, <strong>Aw ≤0.85</strong>, <strong>нитрит 120–200 ppm</strong>. Обоснования — FSIS и закон Израиля.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">8. Что такое дерево решений HACCP?</div>
+        <div class="qa-a">Алгоритм по 4 вопросам (Codex CAC/RCP 1-1969), который определяет, является ли этап CCP. Вопрос 2 ключевой: «Есть ли позже этап, который уничтожит опасность?». Если нет — это CCP.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">9. Что такое сакар сиканим (סקר סיכונים)?</div>
+        <div class="qa-a">Анализ рисков — принцип 1. Таблица: этап → опасность (био/хим/физ/аллерген) → тяжесть × вероятность → значимый риск → CCP или CP. У меня составил Шломи Софер 22.01.2026.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">10. В чём разница monitoring и verification?</div>
+        <div class="qa-a"><strong>Monitoring</strong> — смотрю каждый раз, что параметр в норме (Рома меряет 74°C каждой партии). <strong>Verification</strong> — проверяю, что система работает в целом (калибровка термометра еженедельно, аудит Шломи, смывы Listeria, ревью плана раз в год).</div>
+      </div>
+    </div>
+
+    <!-- БЛОК Б -->
+    <div class="qa-block">
+      <h3>Блок Б · Ваш завод и команда (11–18)</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">11. Расскажите про ваш продукт.</div>
+        <div class="qa-a">Колбасы, сосиски и сушёное мясо термически обработанные. RTE (ready-to-eat). Срок годности 3–6 мес, хранение +4°C. Бренд «Ахузат а-Басарим» (אחוזת הבשרים), кашрут Хабад.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">12. Расскажите процесс.</div>
+        <div class="qa-a">Приёмка (14) → морозильник −18°C (1+43) → разморозка (2) → обвалка (3) → фарш/тамблер (4) → взвешивание специй+нитрита (9) → холодильник до печи (42) → <strong>печь</strong> 74°C (5) → холодильник после печи (6) → упаковка (7, 15) → холодильник готового (40) → отгрузка.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">13. Кто в команде HACCP?</div>
+        <div class="qa-a">Я — глава. Владелец Михаэль Куперман. Начальник производства Пётр — мой зам. Технолог Боря. Оператор печи Рома (нееман кашрут). Упаковщики мама + папа. Внешний консультант Шломи Софер.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">14. Кто вас замещает?</div>
+        <div class="qa-a">Пётр Куперман, начальник производства. Прошёл то же обучение. При нашем обоих отсутствии производство не запускается.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">15. Почему именно Рома на печи?</div>
+        <div class="qa-a">Рома — <strong>нееман кашрут (נאמן כשרות)</strong>, верующий, уполномоченный Хабадом. Кашрут Хабад требует, чтобы <strong>включение печи</strong> для кошерного продукта делал машгиах или нееман кашрут. Это требование кашрута, не HACCP. Рома также обучен по HACCP, знает CCP1/CCP2.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">16. Сколько сотрудников?</div>
+        <div class="qa-a">5 человек на смену: я, Пётр (по необходимости), Рома, Боря, мама, папа. Это маленький бутиковый формат.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">17. Зачем у вас два санитарных шлюза?</div>
+        <div class="qa-a">Шлюз <strong>14</strong> — грязная зона (производство). Шлюз <strong>13</strong> — чистая зона (упаковка). Производственники и упаковщики <strong>никогда не встречаются внутри завода</strong>. Это физическая защита от кросс-контаминации листерией.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">18. Почему круговой поток?</div>
+        <div class="qa-a">Требование Минздрава Израиля. Сырьё входит снизу справа (пандус), готовый товар выходит через дверь между 16 и 9. Нельзя, чтобы грязный путь пересёк чистый.</div>
+      </div>
+    </div>
+
+    <!-- БЛОК В -->
+    <div class="qa-block">
+      <h3>Блок В · CCP / CP специфика (19–30)</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">19. Сколько у вас CCP?</div>
+        <div class="qa-a">Два: CCP1 — варка 74°C (комн. 5). CCP2 — сушка Aw ≤0.85 (комн. 5, ИК). Плюс одна CP — нитрит 120–200 ppm (комн. 9).</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">20. Опишите CCP1.</div>
+        <div class="qa-a">Варка в печи Fessmann, комната 5. Критический предел — <strong>температура в центре продукта ≥74°C с удержанием ≥15 секунд</strong>. Мониторинг — Рома измеряет термометром-иглой минимум в 3 точках партии. Каждая партия в Форме №3.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">21. Опишите CCP2.</div>
+        <div class="qa-a">Сушка для сырокопчёных в китайской ИК-печи (комната 5). Критический предел — <strong>Aw ≤0.85</strong>. Замер Aw-прибором. Прибор в заказе, до его прибытия сушёные SKU не производим.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">22. Что такое CP1?</div>
+        <div class="qa-a">Взвешивание нитрита NaNO₂ в комнате 9. Предел <strong>120–200 ppm</strong> в готовом продукте. Блокирует Clostridium botulinum. Закон Израиля — макс 200 ppm (תקנות תוספי מזון 2001).</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">23. Какая T° сырья при приёмке?</div>
+        <div class="qa-a">Охлаждённое — <strong>≤+5°C</strong>. Замороженное — стандарт <strong>≤−12°C</strong>, внутренняя политика <strong>−18°C</strong> (в камере 1+43 за 30 мин с приёмки). Фургон измеряется при каждой партии.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">24. Какая T° разморозки?</div>
+        <div class="qa-a">Камера 0–10°C. Продукт до центра <strong>≤+4°C</strong>. Форма №7. Если выходные — размораживаем в четверг.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">25. Какая T° в обвалке?</div>
+        <div class="qa-a">Комната <strong>≤20°C</strong>. Чем холоднее, тем медленнее растут бактерии.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">26. Как Рома измеряет 74°C?</div>
+        <div class="qa-a">Термометром-иглой в <strong>центре</strong> самой толстой сосиски. Минимум 3 точки по партии. Датчики печи Fessmann — параллельно, сверка с мастер-термометром раз в неделю.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">27. Как вы валидировали 74°C?</div>
+        <div class="qa-a">По FSIS Cooking Guideline for Meat and Poultry Products, December 2021, Revised Appendix A. Таблица: 74°C + 15 сек = 7-log redux Salmonella. Это стандарт индустрии США, принят в Израиле.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">28. Что если термометр сломался?</div>
+        <div class="qa-a">Есть резервный. Сверка с мастер-термометром (калибровочный). Партия не запускается, пока не будет работающий + калиброванный прибор. Запись в Форме №9.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">29. Как часто калибровка?</div>
+        <div class="qa-a">Рабочие термометры — <strong>еженедельно</strong> с мастер-термометром. Мастер-термометр — <strong>раз в год</strong> внешне (аккредитованная лаборатория). Весы — ежедневно контрольными гирьками + раз в год внешне.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">30. Что такое operational limit vs critical limit?</div>
+        <div class="qa-a">Critical limit — нельзя переходить никогда (74°C). Operational limit — «рабочий» лимит, чтобы был запас (варим до 76°C, чтобы 74°C гарантированно было с запасом). При 75°C я волнуюсь, при 74°C — остановка.</div>
+      </div>
+    </div>
+
+    <!-- БЛОК Г -->
+    <div class="qa-block">
+      <h3>Блок Г · PRP и санитария (31–38)</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">31. Какие у вас PRP?</div>
+        <div class="qa-a">10 программ: PRP-2 (несоответствующий продукт), PRP-3 (санитация), PRP-4 (пест), PRP-5 (гигиена), PRP-6 (обслуживание), PRP-8 (гости), PRP-9 (калибровки), PRP-10 (лаборатория), PRP-13 (здания), PRP-14 (прослеживаемость).</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">32. Расскажите программу санитации.</div>
+        <div class="qa-a">Конец каждой смены — все комнаты. Принципы: сверху вниз, чистое к грязному, цветовая кодировка инвентаря. Химия Shachar Chemicals (Ariel): NL-20F пенный детергент, Septocul 4000 санитайзер, Klorsept хлор. Формы 4.1 (ежедневно) и 4.2 (еженедельно).</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">33. Какие химикаты используете?</div>
+        <div class="qa-a">P7 (мытьё рук), NL-20F (пенный детергент), Avnin 10 (кислотный от налёта), MR-5 (жир), Septocul 4000 (санитайзер ЧАС для чистой зоны), Klorsept (хлор для полов грязной зоны), Trizol 3 (ванна сапог). Все из Shachar Chemicals. SDS в офисе.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">34. Кто пест-контроль?</div>
+        <div class="qa-a">Внешний подрядчик по договору. [Название фирмы]. Визиты ежемесячно + по вызову. Журнал визитов в папке PRP-4.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">35. Смывы Listeria — как часто?</div>
+        <div class="qa-a"><strong>Еженедельно</strong> в чистой зоне (20 точек: 5, 6, 7, 15, 40) и в грязной (10 точек: 3, 4, 9, 14). Лаборатория внешняя — основная + резервная. Результаты в папке PRP-10.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">36. Медсправки работников?</div>
+        <div class="qa-a">У всех 5 сотрудников есть действующие медсправки. Обновление <strong>раз в год</strong>. Для нового работника — до первого дня.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">37. Одежда и СИЗ?</div>
+        <div class="qa-a">Халат, шапочка, резиновые сапоги, одноразовые перчатки (синие или фиолетовые для пищевой). Цветовая кодировка зон. Одежда меняется при переходе зон. Стирка по договору.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">38. Обучение нового работника?</div>
+        <div class="qa-a">1-й день: гигиена, правила зон, мытьё рук, СИЗ. 2-й день: специфика роли. Тест. Карточка роли на рабочее место. Повтор обучения раз в год. Форма №9 обучения.</div>
+      </div>
+    </div>
+
+    <!-- БЛОК Д -->
+    <div class="qa-block">
+      <h3>Блок Д · Документация (39–44)</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">39. Покажите последний batch record.</div>
+        <div class="qa-a">По батч-коду (например, 2026-116-A-01) открываю папку: Форма №1 приёмка, Форма №7 разморозка, Форма №3 основная (CCP1, CCP2, CP1, тамблер), Форма №25 упаковка, Форма №14 отгрузка. Все подписи на месте, включая мою.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">40. Какие формы основные?</div>
+        <div class="qa-a">№1 приёмка, №3 batch record (главная), №6 печь, №7 разморозка, №9 калибровки, №14 отгрузка, №25 упаковка, 4.1 и 4.2 санитация, Журнал отклонений, Журнал визитов.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">41. Срок хранения форм?</div>
+        <div class="qa-a">Минздрав требует 12 месяцев после даты выпуска. Мы храним <strong>3 года</strong> — на случай жалоб, судов, аудитов сетей.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">42. Кто подписывает?</div>
+        <div class="qa-a">Оператор заполняет (Рома, Боря, мама, папа). Проверяет мастер. <strong>Финальная подпись — моя</strong>, как главы HACCP / QA-менеджера. Без моей подписи партия не отгружается.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">43. Что такое «мисмах мевукар» (מסמך מבוקר)?</div>
+        <div class="qa-a">«Документ под контролем» — штамп (красный), ставится на каждую официальную процедуру и форму. Означает: это актуальная версия, любые изменения через change control. Если документ без штампа — им не пользуемся.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">44. Где архив?</div>
+        <div class="qa-a">В офисе возле комнаты 40. Полки, помеченные по годам. Доступ — я и директор (владелец). Батч-записи сохранены 3 года.</div>
+      </div>
+    </div>
+
+    <!-- БЛОК Е -->
+    <div class="qa-block">
+      <h3>Блок Е · Recall и incidents (45–50)</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">45. Расскажите процедуру recall.</div>
+        <div class="qa-a">Процедура в PRP-2. По батч-коду за <strong>2 часа</strong> нахожу всех клиентов. Классификация Class I / II / III. Уведомляю Минздрав, при Class I — СМИ, СМС клиентам. Собираю товар с полок, документирую, утилизация под контролем.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">46. Class I / II / III — что это?</div>
+        <div class="qa-a"><strong>I</strong> — угроза здоровью (Listeria подтверждена, металл в продукте). <strong>II</strong> — возможный вред (не указан аллерген). <strong>III</strong> — косметика (помятая упаковка). Разные скорости и уровни реакции.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">47. Когда последний mock recall?</div>
+        <div class="qa-a">Проводим раз в год. [Заполнить дату — запланировать на первые 3 месяца после старта]. Результат — в папке HACCP, в разделе «тренировки».</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">48. Жалоба клиента — что делаете?</div>
+        <div class="qa-a">Принимаю жалобу в Форму жалоб. По батч-коду нахожу партию. Если подозрение на опасность — Class I recall. Если косметика — Class III, замена. Всегда ответ клиенту в течение 48 часов.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">49. Что худшее в мясной цепи, за что отзывают?</div>
+        <div class="qa-a">Listeria monocytogenes в RTE продукте — главный враг. Размножается при +4°C, убивает беременных, стариков, детей. Именно поэтому у нас разделение зон + еженедельные смывы. Второе — Clostridium botulinum при недостатке нитрита. Третье — Salmonella при недоваре.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">50. Кого первым уведомите при recall?</div>
+        <div class="qa-a">1) <strong>Минздрав региона</strong> — закон. 2) Ветврач. 3) Шломи Софер. 4) Клиенты, получившие партию. 5) Хабад-машгиах. Всё в течение 24 часов для Class I.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 11. ЧЕКЛИСТ ========== -->
+  <section id="checklist" class="section">
+    <h2>11. Чек-лист готовности к субботе 25.04</h2>
+    <h3>Документы на столе (Бен попросит)</h3>
+    <ul class="checklist">
+      <li>Папка HACCP — план, сакар сиканим от Шломи 22.01.2026</li>
+      <li>Последний протокол команды HACCP</li>
+      <li>Список поставщиков (утверждённый)</li>
+      <li>Копия ветсертификата последней партии</li>
+      <li>Формы №1, №3, №6, №7, №9, №14, №25 — все пустые + образец заполнения</li>
+      <li>Журнал отклонений + Журнал визитов</li>
+      <li>Формы 4.1 и 4.2 санитации за неделю</li>
+      <li>Договор с пест-контролем</li>
+      <li>Договор с 2 внешними лабораториями</li>
+      <li>Медсправки всех 5 сотрудников</li>
+      <li>План обучения 2026 + записи первого инструктажа</li>
+      <li>Сертификаты калибровки мастер-термометра и эталонных весов</li>
+      <li>SDS всех химикатов от Shachar Chemicals</li>
+      <li>Штамп «מסמך מבוקר» заказан (красный)</li>
+      <li>Карточки ролей role-cards.html — распечатаны и на стенах</li>
+    </ul>
+
+    <h3>Физически в цехах</h3>
+    <ul class="checklist">
+      <li>Красные контейнеры «פסול» (3–5 штук) по комнатам</li>
+      <li>Полочки с цветным инвентарём</li>
+      <li>Раковины в шлюзах с мылом + санитайзером</li>
+      <li>Все логгеры T° с SMS — активны</li>
+      <li>UPS на контроллеры холодильников (если возможно к субботе)</li>
+    </ul>
+
+    <h3>Команда</h3>
+    <ul class="checklist">
+      <li>Все 5 прошли курс day1-7</li>
+      <li>Каждый знает свою <a href="role-cards.html">карточку роли</a></li>
+      <li>Генеральная репетиция в субботу — я иду как Бен, каждый отвечает</li>
+      <li>У мамы и папы — карточка крупным шрифтом, понятно напечатана</li>
+      <li>Аварийный план: если кто-то растерялся — говорит «позову директора»</li>
+    </ul>
+
+    <div class="callout-ok">
+      <strong>В воскресенье утром:</strong> я пришёл за час до Бена. Проверил, что всё на месте: формы, карточки, чистота, команда одета. Кофе Бену предложил, улыбнулся, начали walk-through.
+    </div>
+  </section>
+
+  <div class="footer">
+    <p>Файл: <code>cheat-sheet-boris.html</code> · Версия 1.0 · 2026-04-20</p>
+    <p class="small">Памятка готова к распечатке. Ctrl+P → каждая секция на своей странице.</p>
+    <p><a href="index.html">← курс HACCP 7 дней</a> · <a href="role-cards.html">карточки ролей →</a></p>
+  </div>
+</div>
+
+</body>
+</html>

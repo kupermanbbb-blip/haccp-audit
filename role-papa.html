@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Папа · упаковка и отгрузка · аудит SGS 26.04.2026</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .role-card {
+    background: var(--paper); border-radius: 20px; padding: 32px;
+    margin: 32px 0; box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    border-left: 8px solid var(--success);
+  }
+  .role-header { display: flex; justify-content: space-between; align-items: start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .role-name { font-size: 32px; font-weight: 800; margin: 0; line-height: 1.1; }
+  .role-role { font-size: 16px; color: var(--ink-500); margin-top: 4px; }
+  .zone-badge {
+    padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    white-space: nowrap; background: var(--success); color: white;
+  }
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 720px) { .role-grid { grid-template-columns: 1fr; } }
+  .box { border-radius: 14px; padding: 16px 20px; }
+  .box h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .box.can { background: var(--success-100); color: #14532d; }
+  .box.cant { background: var(--danger-100); color: #7f1d1d; }
+  .box.info { background: var(--info-100); color: #0c4a6e; }
+  .box.warn { background: var(--warm-100); color: #78350f; }
+  .rooms-list { font-family: ui-monospace, monospace; font-size: 15px; font-weight: 600; line-height: 1.8; }
+  .duty-list { margin: 8px 0; padding-left: 22px; }
+  .duty-list li { padding: 4px 0; line-height: 1.5; }
+  .qa { border-top: 2px dashed var(--line); margin-top: 24px; padding-top: 24px; }
+  .qa h3 { color: var(--meat-700); margin-bottom: 16px; }
+  .qa-item { margin: 18px 0; padding: 16px; background: var(--cream); border-radius: 10px; }
+  .qa-q { font-weight: 700; color: var(--ink-900); margin-bottom: 6px; }
+  .qa-q::before { content: "❓ Бен: "; font-weight: 600; color: var(--meat-700); }
+  .qa-a { padding-left: 4px; }
+  .qa-a::before { content: "💬 Я: "; font-weight: 600; color: #0c4a6e; }
+  .deviation { background: var(--warm-100); border-radius: 12px; padding: 16px; margin: 16px 0; }
+  .deviation h4 { color: #78350f; margin: 0 0 12px; }
+  .deviation dl { margin: 0; }
+  .deviation dt { font-weight: 700; margin-top: 8px; color: #7f1d1d; }
+  .deviation dd { margin: 2px 0 0 0; padding-left: 12px; }
+  .forms-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .form-tag {
+    background: var(--info-100); color: #0c4a6e; padding: 4px 12px;
+    border-radius: 999px; font-size: 13px; font-weight: 600;
+    font-family: ui-monospace, monospace;
+  }
+  .back-link {
+    display: inline-block; margin-bottom: 16px; padding: 8px 16px;
+    background: var(--cream); border-radius: 8px; text-decoration: none;
+    color: var(--ink-700); font-weight: 600; font-size: 14px;
+  }
+  @media print {
+    .back-link, .top-nav { display: none; }
+    .role-card { box-shadow: none; border: 2px solid #333; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Карточка роли · Папа</h1>
+  <p class="subtitle">Упаковщик чистой зоны · аудит SGS <strong>вс 26.04.2026</strong></p>
+</header>
+
+<div class="container">
+
+  <a href="index.html" class="back-link">← Общий курс HACCP</a>
+
+  <div style="background: #fef3c7; border-left: 6px solid #f59e0b; padding: 16px 20px; border-radius: 12px; margin-bottom: 24px;">
+    <strong>📋 Это твоя карточка.</strong> Выучи наизусть — <strong>батч-код на каждой упаковке</strong>, FEFO в холодильнике 40, T° фургона ≤+4°C. Ответы на вопросы Бена в конце. Можно распечатать (Ctrl+P).
+  </div>
+
+  <article class="role-card">
+    <div class="role-header">
+      <div>
+        <h2 class="role-name">Папа</h2>
+        <div class="role-role">Упаковщик чистой зоны · Вакуум, маркировка, отгрузка</div>
+      </div>
+      <span class="zone-badge">🟢 Чистая зона</span>
+    </div>
+
+    <div class="role-grid">
+      <div class="box info">
+        <h4>🚪 Мой вход</h4>
+        <p>С улицы → раздевалка <strong>41</strong> → санитарный шлюз <strong>13</strong></p>
+      </div>
+      <div class="box can">
+        <h4>✅ Мои комнаты</h4>
+        <div class="rooms-list">6 · 7 · 15 · 40 · 10</div>
+      </div>
+    </div>
+
+    <div class="box cant">
+      <h4>⛔ Куда НЕЛЬЗЯ — никогда</h4>
+      <p>Вся грязная зона: 1, 2, 3, 4, 5, 9, 14, 42.</p>
+    </div>
+
+    <h3>🛠 Что я делаю</h3>
+    <ol class="duty-list">
+      <li>Помощник мамы в упаковке</li>
+      <li>Слежу за <strong>вакуумной машиной</strong> в комнате 15 — герметичность</li>
+      <li>Печать <strong>батч-кода и срока годности</strong> на каждой упаковке</li>
+      <li>Складывание в картонные коробки</li>
+      <li>Перенос готового в холодильник 40 (по принципу FEFO — первым истекает, первым уходит)</li>
+      <li>Отгрузка водителю с проверкой температуры фургона</li>
+    </ol>
+
+    <h3>📄 Мои формы</h3>
+    <div class="forms-tags">
+      <span class="form-tag">№25 упаковка</span>
+      <span class="form-tag">№14 отгрузка (T° фургона, накладная)</span>
+    </div>
+
+    <div class="deviation">
+      <h4>🚨 Что делать при отклонениях</h4>
+      <dl>
+        <dt>Вакуум не держит:</dt>
+        <dd>проверяю пакет (не порезан ли). Перепаковываю. Если машина — зову Бориса.</dd>
+        <dt>Батч-код или срок не печатается:</dt>
+        <dd>остановка упаковки. Зову Бориса. Без батч-кода продукт не уходит — это нарушение прослеживаемости.</dd>
+        <dt>Холодильник 40 переполнен, дверь не закрывается:</dt>
+        <dd>не запихиваю. Организую по FEFO. Зову Бориса для планирования отгрузки.</dd>
+        <dt>Водитель пришёл, но температура фургона &gt;+4°C:</dt>
+        <dd>не гружу. Жду, пока фургон охладится или вызываю другой.</dd>
+      </dl>
+    </div>
+
+    <div class="qa">
+      <h3>💼 Что меня спросит Бен и как отвечать</h3>
+
+      <div class="qa-item">
+        <div class="qa-q">Что вы делаете?</div>
+        <div class="qa-a">Упаковка — вторая пара рук маме. Вакуум, маркировка батч-кода, коробки, отгрузка.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Зачем батч-код на упаковке?</div>
+        <div class="qa-a">Чтобы при жалобе клиента или отзыве (recall) мы за 2 часа нашли всю партию — где, когда варили, из какого сырья. Без батч-кода отзывать пришлось бы всё.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Куда вам можно, куда нельзя?</div>
+        <div class="qa-a">Можно: 6, 7, 15, 40, 10. Нельзя: вся грязная зона. Шлюз — 13.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как проверяете вакуумный пакет?</div>
+        <div class="qa-a">Визуально: плотно ли обтянут продукт, нет ли пузырей воздуха. Если есть — перепаковываем. Раз в смену делаем тест на 3–5 упаковках (давлю пальцем — не должно пропускать).</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Как организовано в холодильнике 40?</div>
+        <div class="qa-a">По принципу <strong>FEFO</strong>: первым истекает — первым уходит. Новые партии в глубь, старые ближе к двери. Проверяем срок каждый день.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Что если фургон водителя тёплый?</div>
+        <div class="qa-a">Не гружу. Пишу в Форму №14. Жду охлаждения фургона или вызываю другой. Продукт в холодильнике 40 ждёт.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Вы обучены HACCP?</div>
+        <div class="qa-a">Да, прошёл 7-дневный курс. Знаю свой участок. Понимаю, что маркировка партии — это безопасность всех клиентов.</div>
+      </div>
+    </div>
+  </article>
+
+  <div style="background: var(--info-100); border-radius: 14px; padding: 20px; margin: 32px 0;">
+    <h3 style="margin-top: 0; color: #0c4a6e;">📝 Как учить</h3>
+    <ol>
+      <li>Прочитай всю карточку 2–3 раза подряд</li>
+      <li>Закрой текст, попробуй по памяти: <strong>батч-код · FEFO · T° фургона ≤+4°C · шлюз 13</strong></li>
+      <li>Пройди общий курс HACCP — <a href="index.html">day1-7</a> (по 35-45 мин на день)</li>
+      <li>В субботу — генеральная репетиция с Борисом на заводе</li>
+      <li>В воскресенье приходит Бен. Не знаешь ответ — «сейчас позову директора». Это <strong>лучше</strong> вранья.</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    <p>Файл: <code>role-papa.html</code> · Обновлено 2026-04-20</p>
+  </div>
+</div>
+
+</body>
+</html>
